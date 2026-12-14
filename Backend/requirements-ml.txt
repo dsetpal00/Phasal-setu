@@ -1,0 +1,3 @@
+# Install this when a trained Keras model is ready.
+# The API starts without TensorFlow and reports the model as unavailable.
+tensorflow>=2.16
