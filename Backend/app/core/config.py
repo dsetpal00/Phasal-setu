@@ -59,7 +59,7 @@ class Settings(BaseSettings):
     @field_validator("model_preprocess")
     @classmethod
     def check_preprocess(cls, value: str) -> str:
-        allowed = {"rescale_01", "mobilenet_v2", "efficientnet"}
+        allowed = {"rescale_01", "mobilenet_v2", "efficientnet", "raw_255"}
         if value not in allowed:
             raise ValueError("MODEL_PREPROCESS must be rescale_01, mobilenet_v2, or efficientnet")
         return value

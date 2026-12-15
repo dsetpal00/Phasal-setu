@@ -1,0 +1,51 @@
+{
+  "model_path": "models\\wheat_disease_classifier.keras",
+  "backbone": "EfficientNetB0",
+  "img_size": [
+    224,
+    224
+  ],
+  "class_names": [
+    "Brown_Rust",
+    "Healthy",
+    "Septoria",
+    "Yellow_Rust"
+  ],
+  "num_classes": 4,
+  "train_samples": 670,
+  "val_samples": 168,
+  "class_weights": {
+    "Brown_Rust": 1.2815,
+    "Healthy": 1.3074,
+    "Septoria": 0.7748,
+    "Yellow_Rust": 0.9365
+  },
+  "val_accuracy": 0.8929,
+  "macro_f1": 0.8869,
+  "confusion_matrix": [
+    [
+      22,
+      2,
+      0,
+      2
+    ],
+    [
+      0,
+      24,
+      0,
+      0
+    ],
+    [
+      3,
+      2,
+      62,
+      3
+    ],
+    [
+      1,
+      1,
+      4,
+      42
+    ]
+  ]
+}

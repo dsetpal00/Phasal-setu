@@ -14,7 +14,7 @@
     ]
   },
   {
-    "disease_class": "leaf_rust",
+    "disease_class": "brown_rust",
     "title": "Leaf rust (brown rust)",
     "summary": "Leaf rust of wheat is caused by Puccinia triticina. Public identification guides describe small orange to brown pustules, mainly on leaves. This record explains that pattern in general terms. It does not confirm the pathogen in a particular field.",
     "management_guidance": "Treat the prediction as a reason to compare later photographs and to seek local confirmation. Extension guidance for leaf rust commonly starts with adapted resistant cultivars, regular scouting, and attention to regional rust reports. Any crop-protection product decision has to be made with local advice.",
@@ -33,7 +33,7 @@
     ]
   },
   {
-    "disease_class": "stripe_rust",
+    "disease_class": "yellow_rust",
     "title": "Stripe rust (yellow rust)",
     "summary": "Stripe rust is caused by Puccinia striiformis. Identification guides describe yellow to orange pustules arranged in stripes on leaves. Cool, moist conditions are widely reported as favorable. This application only names the predicted class.",
     "management_guidance": "Use the result to decide whether to collect another visit and whether to ask for a local diagnosis. Public guidance commonly discusses resistant cultivars and regional stripe-rust alerts before any chemical control is considered.",
@@ -52,21 +52,7 @@
     ]
   },
   {
-    "disease_class": "stem_rust",
-    "title": "Stem rust",
-    "summary": "Stem rust is caused by Puccinia graminis f. sp. tritici. Field guides describe pustules that can tear the epidermis on stems and leaves. Confirming stem rust requires an examination beyond this image classifier.",
-    "management_guidance": "A stem-rust prediction should be checked by a local extension service or diagnostic laboratory. Published management strategy centers on resistant cultivars and surveillance. This system only records the model class and the visit history.",
-    "limitations": "The model does not measure how severe an infection is and does not recommend a chemical, a rate, or a spray date.",
-    "sources": [
-      {
-        "name": "CIMMYT rust diseases monograph",
-        "url": "https://rusttracker.cimmyt.org/wp-content/uploads/2011/11/rustdiseases.pdf",
-        "citation": "Roelfs, Singh, and Saari. Rust Diseases of Wheat: Concepts and methods of disease management. CIMMYT."
-      }
-    ]
-  },
-  {
-    "disease_class": "septoria_tritici_blotch",
+    "disease_class": "septoria",
     "title": "Septoria tritici blotch",
     "summary": "Septoria tritici blotch is caused by Zymoseptoria tritici. Extension manuals describe leaf blotches that may contain tiny dark fruiting bodies and note that the pathogen is associated with infected residue. Similar blotches can have other causes.",
     "management_guidance": "Keep photographing the same case and ask a local adviser to confirm the symptoms. Public guidance commonly discusses cultivar resistance, crop rotation, and residue management as part of an integrated approach. Product choice and timing, if any, belong with local advice because resistance to fungicides has been reported in some regions.",
@@ -76,39 +62,6 @@
         "name": "Agriculture Victoria field crop disease manual",
         "url": "https://agriculture.vic.gov.au/biosecurity/plant-diseases/grain-pulses-and-cereal-diseases/septoria-tritici-blotch-of-wheat",
         "citation": "Agriculture Victoria. Septoria tritici blotch of wheat. Field Crop Diseases guidance."
-      }
-    ]
-  },
-  {
-    "disease_class": "powdery_mildew",
-    "title": "Powdery mildew",
-    "summary": "Powdery mildew of wheat is caused by Blumeria graminis f. sp. tritici. Guides describe white to grey powdery growth on leaves that can be rubbed off. The wheat form does not infect every other cereal.",
-    "management_guidance": "Use the prediction as a prompt for another visit and for local confirmation. Extension material commonly mentions resistant cultivars and avoiding excessively lush canopies. Do not choose a fungicide from this screen.",
-    "limitations": "Confidence is not severity. The record does not guarantee that symptoms will increase or decrease, and it states no product rate.",
-    "sources": [
-      {
-        "name": "CIMMYT field identification guide",
-        "url": "https://rusttracker.cimmyt.org/wp-content/uploads/2011/11/CIMMYT_Wheat_Diseases_Pests_ID_GUide.pdf",
-        "citation": "CIMMYT. Wheat Disease and Pests: A Guide for Field Identification. Powdery mildew section."
-      },
-      {
-        "name": "Agriculture Victoria field crop disease manual",
-        "url": "https://agriculture.vic.gov.au/biosecurity/plant-diseases/grain-pulses-and-cereal-diseases/powdery-mildew-of-wheat",
-        "citation": "Agriculture Victoria. Powdery mildew of wheat."
-      }
-    ]
-  },
-  {
-    "disease_class": "tan_spot",
-    "title": "Tan spot (yellow leaf spot)",
-    "summary": "Tan spot is caused by Pyrenophora tritici-repentis and is also called yellow leaf spot in some regions. It is a residue-associated foliar disease. Other leaf spots can look similar, so the class name alone is not a laboratory identification.",
-    "management_guidance": "Compare later visits and ask a local adviser to confirm the spot. Public guidance commonly includes rotation and management of infected residue, together with cultivar choice suited to the region. This application stops at general information.",
-    "limitations": "No severity, progression, product, or dose is inferred from the classifier output.",
-    "sources": [
-      {
-        "name": "Agriculture Victoria yellow leaf spot note",
-        "url": "https://agriculture.vic.gov.au/biosecurity/plant-diseases/grain-pulses-and-cereal-diseases/yellow-leaf-spot-of-wheat",
-        "citation": "Agriculture Victoria. Yellow leaf spot of wheat (tan spot)."
       }
     ]
   }

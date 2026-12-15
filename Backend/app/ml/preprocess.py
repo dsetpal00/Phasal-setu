@@ -25,10 +25,10 @@ def preprocess_array(rgb: np.ndarray, size: int, mode: str) -> np.ndarray:
     """Resize one RGB image and scale pixels for the configured model."""
     if rgb.ndim != 3 or rgb.shape[2] != 3:
         raise ValueError("Expected an RGB image.")
-    resized = cv2.resize(rgb, (size, size), interpolation=cv2.INTER_AREA)
+    resized = cv2.resize(rgb, (size, size), interpolation=cv2.INTER_CUBIC)
     array = resized.astype(np.float32)
-    if mode == "rescale_01":
-        return array / 255.0
+    if mode == "raw_255":
+        return array
     if mode in {"mobilenet_v2", "efficientnet"}:
         return (array / 127.5) - 1.0
     raise ValueError(f"Unsupported preprocessing mode: {mode}")
