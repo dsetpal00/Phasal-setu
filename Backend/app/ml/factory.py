@@ -75,6 +75,66 @@ class KerasInferenceBackend:
             )
         return outcomes
 
+class TransformersHubBackend:
+    """Hugging Face image-classification model, limited to its wheat classes."""
+
+    def __init__(self, settings, repo: str) -> None:
+        self._settings = settings
+        self._lock = threading.Lock()
+        self._model = None
+        self._processor = None
+        self._wheat_ids: list[int] = []
+        self._labels: list[str] = []
+        self._load_error: str | None = None
+        try:
+            import re
+
+            from transformers import AutoImageProcessor, AutoModelForImageClassification
+
+            self._processor = AutoImageProcessor.from_pretrained(repo)
+            self._model = AutoModelForImageClassification.from_pretrained(repo).eval()
+            for idx, name in sorted(self._model.config.id2label.items()):
+                if "wheat" in name.lower():
+                    key = re.sub(r"[^a-z0-9]+", "_", name.lower().replace("wheat", "")).strip("_")
+                    self._wheat_ids.append(int(idx))
+                    self._labels.append(key)
+            if not self._wheat_ids:
+                raise RuntimeError("This model has no wheat classes.")
+        except Exception:
+            logger.exception("Hub model could not be loaded")
+            self._model = None
+            self._load_error = "The hub model could not be loaded. See the server log for details."
+
+    def status(self) -> ModelStatus:
+        ok = self._model is not None
+        return ModelStatus(
+            available=ok,
+            name=self._settings.model_name,
+            version=self._settings.model_version,
+            architecture=self._settings.model_architecture,
+            framework="transformers",
+            class_labels=list(self._labels),
+            input_size=self._settings.model_input_size,
+            preprocessing="Hugging Face image processor",
+            detail="Trained model is loaded." if ok else (self._load_error or "Model is not loaded."),
+        )
+
+    def predict_batch(self, images: list[np.ndarray]) -> list[PredictionOutcome]:
+        if self._model is None:
+            raise ModelUnavailableError(self._load_error or "The disease model is not available.")
+        import torch
+        from PIL import Image
+
+        outcomes: list[PredictionOutcome] = []
+        with self._lock, torch.no_grad():
+            for img in images:
+                pil = Image.fromarray(np.clip(img, 0, 255).astype("uint8"))
+                logits = self._model(**self._processor(images=pil, return_tensors="pt")).logits[0]
+                probs = torch.softmax(logits[self._wheat_ids], dim=0).numpy()
+                probabilities = probabilities_from_vector(probs, self._labels)
+                label = argmax_label(probabilities)
+                outcomes.append(PredictionOutcome("success", label, probabilities[label], probabilities, None))
+        return outcomes
 
 def _read_labels(path: Path) -> list[str] | None:
     try:
@@ -87,8 +147,14 @@ def _read_labels(path: Path) -> list[str] | None:
     return [item.strip() for item in payload]
 
 
+
 def build_inference_backend(settings):
     """Return a loaded Keras backend, or a placeholder that reports the model as unavailable."""
+    if settings.model_hub_repo:
+        hub = TransformersHubBackend(settings, settings.model_hub_repo)
+        if hub.status().available:
+            return hub
+        return UnavailableInferenceBackend(hub.status().detail, settings)
     weights = settings.resolved_model_path
     labels_path = settings.resolved_labels_path
     if weights is None or labels_path is None:

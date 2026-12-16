@@ -40,6 +40,7 @@ class Settings(BaseSettings):
     aggregation_method: str = "mean_probability"
     temporal_model_path: str = ""
     advisory_path: str = "data/advisories.json"
+    model_hub_repo: str = ""
 
     @field_validator("bcrypt_rounds")
     @classmethod

@@ -1,19 +1,5 @@
 [
   {
-    "disease_class": "healthy",
-    "title": "No disease class predicted",
-    "summary": "The classifier assigned the healthy class. That is a model output from the photographs in the visit, not a certificate that the crop is disease-free.",
-    "management_guidance": "Continue to photograph the same monitoring case on later visits so the record can be compared over time. Scout the field for new symptoms. If symptoms appear, or if the photographs do not match what you see, ask a local agricultural extension service to look at the plants.",
-    "limitations": "A healthy prediction does not estimate yield, future risk, or disease severity. This application does not recommend a pesticide or a dose and does not guarantee an outcome.",
-    "sources": [
-      {
-        "name": "CIMMYT Wheat Doctor",
-        "url": "https://repository.cimmyt.org/",
-        "citation": "CIMMYT wheat disease identification and management publications, including the field identification guide distributed through CIMMYT."
-      }
-    ]
-  },
-  {
     "disease_class": "brown_rust",
     "title": "Leaf rust (brown rust)",
     "summary": "Leaf rust of wheat is caused by Puccinia triticina. Public identification guides describe small orange to brown pustules, mainly on leaves. This record explains that pattern in general terms. It does not confirm the pathogen in a particular field.",
@@ -29,6 +15,20 @@
         "name": "CIMMYT rust diseases monograph",
         "url": "https://rusttracker.cimmyt.org/wp-content/uploads/2011/11/rustdiseases.pdf",
         "citation": "Roelfs, Singh, and Saari. Rust Diseases of Wheat: Concepts and methods of disease management. CIMMYT."
+      }
+    ]
+  },
+    {
+    "disease_class": "healthy",
+    "title": "No disease class predicted",
+    "summary": "The classifier assigned the healthy class. That is a model output from the photographs in the visit, not a certificate that the crop is disease-free.",
+    "management_guidance": "Continue to photograph the same monitoring case on later visits so the record can be compared over time. Scout the field for new symptoms. If symptoms appear, or if the photographs do not match what you see, ask a local agricultural extension service to look at the plants.",
+    "limitations": "A healthy prediction does not estimate yield, future risk, or disease severity. This application does not recommend a pesticide or a dose and does not guarantee an outcome.",
+    "sources": [
+      {
+        "name": "CIMMYT Wheat Doctor",
+        "url": "https://repository.cimmyt.org/",
+        "citation": "CIMMYT wheat disease identification and management publications, including the field identification guide distributed through CIMMYT."
       }
     ]
   },
@@ -48,20 +48,6 @@
         "name": "CIMMYT rust diseases monograph",
         "url": "https://rusttracker.cimmyt.org/wp-content/uploads/2011/11/rustdiseases.pdf",
         "citation": "Roelfs, Singh, and Saari. Rust Diseases of Wheat: Concepts and methods of disease management. CIMMYT."
-      }
-    ]
-  },
-  {
-    "disease_class": "septoria",
-    "title": "Septoria tritici blotch",
-    "summary": "Septoria tritici blotch is caused by Zymoseptoria tritici. Extension manuals describe leaf blotches that may contain tiny dark fruiting bodies and note that the pathogen is associated with infected residue. Similar blotches can have other causes.",
-    "management_guidance": "Keep photographing the same case and ask a local adviser to confirm the symptoms. Public guidance commonly discusses cultivar resistance, crop rotation, and residue management as part of an integrated approach. Product choice and timing, if any, belong with local advice because resistance to fungicides has been reported in some regions.",
-    "limitations": "This application does not distinguish look-alike disorders and does not prescribe a fungicide dose. Visit-to-visit class changes are prediction comparisons, not measured symptom progression.",
-    "sources": [
-      {
-        "name": "Agriculture Victoria field crop disease manual",
-        "url": "https://agriculture.vic.gov.au/biosecurity/plant-diseases/grain-pulses-and-cereal-diseases/septoria-tritici-blotch-of-wheat",
-        "citation": "Agriculture Victoria. Septoria tritici blotch of wheat. Field Crop Diseases guidance."
       }
     ]
   }
