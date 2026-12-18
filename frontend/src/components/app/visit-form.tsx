@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
@@ -8,32 +7,21 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import {
-  ImageUploader,
-  type PickedImage,
-} from "./image-uploader";
+import { ImageUploader, type PickedImage } from "./image-uploader";
 
-import { post, uploadImages } from "@/lib/api";
+import { createInspection, post, uploadInspectionImages } from "@/lib/api";
 
-export function VisitForm({
-  caseId,
-}: {
-  caseId: string;
-}) {
+export function VisitForm({ caseId }: { caseId: string }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const qc = useQueryClient();
 
   const [images, setImages] = useState<PickedImage[]>([]);
-  const [date, setDate] = useState(
-    () => new Date().toLocaleDateString("en-CA")
-  );
+  const [date, setDate] = useState(() => new Date().toLocaleDateString("en-CA"));
   const [notes, setNotes] = useState("");
   const [busy, setBusy] = useState(false);
 
-  async function submit(
-    e: React.FormEvent<HTMLFormElement>
-  ) {
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
     if (busy) return;
@@ -44,7 +32,7 @@ export function VisitForm({
     }
 
     if (!date) {
-      toast.error("Please select a visit date.");
+      toast.error(t("visitForm.dateRequired"));
       return;
     }
 
@@ -54,29 +42,20 @@ export function VisitForm({
 
     // STEP 1: Create and save the visit.
     try {
-      const visit = await post<{ id: string }>(
-        `/cases/${caseId}/visits`,
-        {
-          observed_at: new Date(
-            `${date}T12:00:00`
-          ).toISOString(),
-          notes: notes.trim() || null,
-        }
-      );
+      const visit = await post<{ id: string }>(`/cases/${caseId}/visits`, {
+        observed_at: new Date(`${date}T12:00:00`).toISOString(),
+        notes: notes.trim() || null,
+      });
 
       if (!visit?.id) {
-        throw new Error(
-          "The server did not return a visit ID."
-        );
+        throw new Error(t("visitForm.missingVisitId"));
       }
 
       visitId = visit.id;
     } catch (err) {
       console.error("Visit creation failed:", err);
 
-      toast.error(
-        `Could not save visit: ${(err as Error).message}`
-      );
+      toast.error(t("visitForm.saveVisitError", { message: (err as Error).message }));
 
       setBusy(false);
       return;
@@ -86,22 +65,23 @@ export function VisitForm({
     let imagesUploaded = false;
 
     try {
-      await uploadImages(
-        visitId,
-        images.map((image) => image.file)
+      const inspection = await createInspection(visitId, {
+        inspection_date: date,
+        notes: notes.trim() || null,
+      });
+
+      await uploadInspectionImages(
+        inspection.id,
+        images.map((image) => image.file),
       );
 
       imagesUploaded = true;
 
-      toast.success("Visit and images saved successfully.");
+      toast.success(t("visitForm.saveSuccess"));
     } catch (err) {
       console.error("Image upload failed:", err);
 
-      toast.error(
-        `Visit was saved, but image upload failed: ${
-          (err as Error).message
-        }`
-      );
+      toast.error(t("visitForm.uploadError", { message: (err as Error).message }));
     }
 
     // STEP 3: Refresh case history and visit information.
@@ -111,9 +91,7 @@ export function VisitForm({
     setBusy(false);
 
     if (!imagesUploaded) {
-      toast.info(
-        "You can open this saved visit and retry uploading its images."
-      );
+      toast.info(t("visitForm.retryUpload"));
     }
 
     void navigate({
@@ -126,16 +104,10 @@ export function VisitForm({
   }
 
   return (
-    <form
-      onSubmit={submit}
-      className="w-full space-y-4"
-    >
+    <form onSubmit={submit} className="w-full space-y-4">
       {/* Wheat leaf image uploader */}
       <div className="w-full">
-        <ImageUploader
-          value={images}
-          onChange={setImages}
-        />
+        <ImageUploader value={images} onChange={setImages} />
       </div>
 
       {/* Visit date and notes */}
@@ -184,7 +156,7 @@ export function VisitForm({
         disabled={busy || images.length === 0}
         className="h-12 w-full rounded-xl bg-[#176b3a] font-semibold text-white hover:bg-[#10552d] disabled:cursor-not-allowed disabled:opacity-60 dark:bg-[#287c46] dark:hover:bg-[#329354]"
       >
-        {busy ? "Saving visit..." : "Save Visit"}
+        {busy ? t("visitForm.savingVisit") : t("visitForm.saveVisit")}
       </Button>
     </form>
   );

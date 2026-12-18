@@ -21,13 +21,8 @@ export const DISEASES: Record<DiseaseId, DiseaseInfo> = {
     pathogen: "—",
     colorVar: "var(--healthy)",
     image: "/images/healthy-wheat.png",
-    symptoms: [
-      "Uniform green colour",
-      "No pustules, stripes or lesions",
-      "Normal leaf texture",
-    ],
-    conditions:
-      "Keep monitoring regularly, especially during cool and humid weeks.",
+    symptoms: ["Uniform green colour", "No pustules, stripes or lesions", "Normal leaf texture"],
+    conditions: "Keep monitoring regularly, especially during cool and humid weeks.",
     guidance: [
       "Continue regular field scouting every 7–10 days.",
       "Maintain balanced fertilisation and avoid excess nitrogen.",
@@ -53,8 +48,7 @@ export const DISEASES: Record<DiseaseId, DiseaseInfo> = {
       "Yellow powder rubs off on fingers",
       "Leaves may dry out early in severe cases",
     ],
-    conditions:
-      "Favoured by cool temperatures (10–15 °C), dew and high humidity.",
+    conditions: "Favoured by cool temperatures (10–15 °C), dew and high humidity.",
     guidance: [
       "Scout fields closely during cool, humid weather, starting with field edges.",
       "Grow rust-resistant varieties recommended for your region.",
@@ -85,8 +79,7 @@ export const DISEASES: Record<DiseaseId, DiseaseInfo> = {
       "Pustules scattered randomly, not in stripes",
       "Mostly on the upper leaf surface",
     ],
-    conditions:
-      "Favoured by moderate temperatures (15–25 °C) and leaf wetness.",
+    conditions: "Favoured by moderate temperatures (15–25 °C) and leaf wetness.",
     guidance: [
       "Use resistant varieties and timely sowing as recommended locally.",
       "Remove volunteer wheat plants that carry the disease between seasons.",
@@ -117,8 +110,7 @@ export const DISEASES: Record<DiseaseId, DiseaseInfo> = {
       "Small black specks inside lesions",
       "Usually begins on lower leaves and moves up",
     ],
-    conditions:
-      "Spreads by rain splash during prolonged wet, mild weather.",
+    conditions: "Spreads by rain splash during prolonged wet, mild weather.",
     guidance: [
       "Rotate crops and manage infected crop residue.",
       "Avoid very early sowing in areas with frequent Septoria.",
@@ -138,9 +130,11 @@ export const DISEASES: Record<DiseaseId, DiseaseInfo> = {
   },
 };
 
-export const DISEASE_ORDER: DiseaseId[] = [
-  "healthy",
-  "yellow_rust",
-  "brown_rust",
-  "septoria",
-];
+export const DISEASE_ORDER: DiseaseId[] = ["healthy", "yellow_rust", "brown_rust", "septoria"];
+
+export function diseaseTranslationKey(value: string): string {
+  return value
+    .trim()
+    .toLowerCase()
+    .replace(/[\s-]+/g, "_");
+}

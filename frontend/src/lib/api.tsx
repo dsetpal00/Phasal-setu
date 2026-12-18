@@ -1,5 +1,3 @@
-
-
 import { useEffect, useState } from "react";
 import { actions } from "./store";
 
@@ -8,13 +6,11 @@ const KEY = "phasalsetu:token";
 
 // ---------------- AUTHENTICATION ----------------
 
-export const setToken = (token: string) =>
-  localStorage.setItem(KEY, token);
+export const setToken = (token: string) => localStorage.setItem(KEY, token);
 
-async function send(
-  path: string,
-  init: RequestInit = {}
-): Promise<Response> {
+export const clearToken = () => localStorage.removeItem(KEY);
+
+async function send(path: string, init: RequestInit = {}): Promise<Response> {
   const headers = new Headers(init.headers);
   const token = localStorage.getItem(KEY);
 
@@ -41,18 +37,13 @@ async function send(
 
 // ---------------- API HELPERS ----------------
 
-export async function api<T>(
-  path: string,
-  init?: RequestInit
-): Promise<T> {
+export async function api<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await send(path, init);
   const data = await response.json().catch(() => null);
 
   if (!response.ok) {
     const message =
-      data?.error?.details?.[0]?.msg ??
-      data?.error?.message ??
-      data?.rejected?.[0]?.reason;
+      data?.error?.details?.[0]?.msg ?? data?.error?.message ?? data?.rejected?.[0]?.reason;
 
     throw new Error(message ?? `Request failed (${response.status})`);
   }
@@ -60,15 +51,10 @@ export async function api<T>(
   return data as T;
 }
 
-export const post = <T,>(
-  path: string,
-  body?: unknown
-): Promise<T> =>
+export const post = <T,>(path: string, body?: unknown): Promise<T> =>
   api<T>(path, {
     method: "POST",
-    ...(body !== undefined
-      ? { body: JSON.stringify(body) }
-      : {}),
+    ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
   });
 
 // ---------------- IMAGE TYPES ----------------
@@ -96,26 +82,15 @@ export interface InspectionCreate {
 
 // ---------------- INSPECTION API ----------------
 
-export function getInspections(
-  visitId: string
-): Promise<Inspection[]> {
+export function getInspections(visitId: string): Promise<Inspection[]> {
   return api<Inspection[]>(`/visits/${visitId}/inspections`);
 }
 
-export function createInspection(
-  visitId: string,
-  data: InspectionCreate
-): Promise<Inspection> {
-  return post<Inspection>(
-    `/visits/${visitId}/inspections`,
-    data
-  );
+export function createInspection(visitId: string, data: InspectionCreate): Promise<Inspection> {
+  return post<Inspection>(`/visits/${visitId}/inspections`, data);
 }
 
-export function uploadInspectionImages(
-  inspectionId: string,
-  files: File[]
-) {
+export function uploadInspectionImages(inspectionId: string, files: File[]) {
   if (files.length === 0) {
     throw new Error("Please select at least one image.");
   }
@@ -142,18 +117,13 @@ export function uploadInspectionImages(
   });
 }
 
-export function getInspectionImages(
-  inspectionId: string
-): Promise<Image[]> {
+export function getInspectionImages(inspectionId: string): Promise<Image[]> {
   return api<Image[]>(`/inspections/${inspectionId}/images`);
 }
 
 // ---------------- LEGACY VISIT IMAGE API ----------------
 
-export function uploadImages(
-  visitId: string,
-  files: File[]
-) {
+export function uploadImages(visitId: string, files: File[]) {
   const form = new FormData();
 
   files.forEach((file) => {
@@ -166,13 +136,8 @@ export function uploadImages(
   });
 }
 
-export function uploadAndAnalyze(
-  visitId: string,
-  files: File[]
-) {
-  return uploadImages(visitId, files).then(() =>
-    post(`/visits/${visitId}/analyze`)
-  );
+export function uploadAndAnalyze(visitId: string, files: File[]) {
+  return uploadImages(visitId, files).then(() => post(`/visits/${visitId}/analyze`));
 }
 
 // ---------------- PROTECTED IMAGE COMPONENT ----------------
@@ -180,9 +145,11 @@ export function uploadAndAnalyze(
 export function AuthImage({
   id,
   className,
+  alt = "Wheat leaf",
 }: {
   id: string;
   className?: string;
+  alt?: string;
 }) {
   const [src, setSrc] = useState<string>();
 
@@ -214,30 +181,18 @@ export function AuthImage({
     };
   }, [id]);
 
-  return (
-    <img
-      src={src}
-      alt="Wheat leaf"
-      className={className}
-    />
-  );
+  return <img src={src} alt={alt} className={className} />;
 }
 
 // ---------------- EXISTING HELPERS ----------------
 
-export const label = (
-  value: string | null | undefined
-) => (value ? value.replaceAll("_", " ") : "Not assessed");
+export const label = (value: string | null | undefined) =>
+  value ? value.replaceAll("_", " ") : "Not assessed";
 
-export const pct = (
-  value: number | null | undefined
-) =>
-  value == null
-    ? "—"
-    : `${Math.round(value * 100)}%`;
+export const pct = (value: number | null | undefined) =>
+  value == null ? "—" : `${Math.round(value * 100)}%`;
 
-export const day = (date: string) =>
-  new Date(date).toLocaleDateString("en-IN");
+export const day = (date: string) => new Date(date).toLocaleDateString("en-IN");
 
 // ---------------- CASE TYPE ----------------
 

@@ -1,11 +1,4 @@
-
-import {
-  createFileRoute,
-  Link,
-  Navigate,
-  Outlet,
-  useNavigate,
-} from "@tanstack/react-router";
+import { createFileRoute, Link, Navigate, Outlet, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -24,6 +17,7 @@ import { Logo } from "@/components/app/logo";
 import { LanguageSwitcher } from "@/components/app/language-switcher";
 import { useTheme } from "@/components/app/theme-provider";
 import { actions, useStore } from "@/lib/store";
+import { clearToken } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_app")({
@@ -96,16 +90,13 @@ function AppLayout() {
   const footer = (
     <div className="border-t border-sidebar-border pt-4">
       <div className="mb-3 min-w-0 px-3">
-        <p className="truncate text-sm font-semibold text-sidebar-foreground">
-          {farmer.name}
-        </p>
-        <p className="truncate text-xs text-sidebar-foreground/60">
-          {farmer.email}
-        </p>
+        <p className="truncate text-sm font-semibold text-sidebar-foreground">{farmer.name}</p>
+        <p className="truncate text-xs text-sidebar-foreground/60">{farmer.email}</p>
       </div>
 
       <button
         onClick={() => {
+          clearToken();
           actions.signOut();
           void navigate({ to: "/" });
         }}
@@ -138,7 +129,7 @@ function AppLayout() {
         </Link>
 
         <button
-          aria-label="Open menu"
+          aria-label={t("common.openMenu")}
           onClick={() => setOpen(true)}
           className="rounded-lg p-2 text-sidebar-foreground"
         >
@@ -147,16 +138,11 @@ function AppLayout() {
       </header>
 
       {/* Mobile sidebar */}
-      <div
-        className={cn(
-          "fixed inset-0 z-40 lg:hidden",
-          open ? "" : "pointer-events-none"
-        )}
-      >
+      <div className={cn("fixed inset-0 z-40 lg:hidden", open ? "" : "pointer-events-none")}>
         <div
           className={cn(
             "absolute inset-0 bg-foreground/40 transition-opacity",
-            open ? "opacity-100" : "opacity-0"
+            open ? "opacity-100" : "opacity-0",
           )}
           onClick={() => setOpen(false)}
         />
@@ -164,14 +150,14 @@ function AppLayout() {
         <aside
           className={cn(
             "absolute inset-y-0 left-0 flex w-72 flex-col gap-6 bg-sidebar p-5 transition-transform",
-            open ? "translate-x-0" : "-translate-x-full"
+            open ? "translate-x-0" : "-translate-x-full",
           )}
         >
           <div className="flex items-center justify-between">
             <Logo light />
 
             <button
-              aria-label="Close menu"
+              aria-label={t("common.closeMenu")}
               onClick={() => setOpen(false)}
               className="p-1 text-sidebar-foreground"
             >
@@ -199,9 +185,7 @@ function AppLayout() {
         {/* Light and dark overlays */}
         <div
           className={`pointer-events-none absolute inset-0 -z-10 backdrop-blur-[1px] transition-colors duration-300 ${
-            theme === "dark"
-              ? "bg-[#07130b]/75"
-              : "bg-[#f1f7ef]/85"
+            theme === "dark" ? "bg-[#07130b]/75" : "bg-[#f1f7ef]/85"
           }`}
         />
 

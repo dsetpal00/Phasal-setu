@@ -1,5 +1,3 @@
-
-
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import {
@@ -38,8 +36,7 @@ export const Route = createFileRoute("/")({
       },
       {
         property: "og:description",
-        content:
-          "Multi-image, multi-visit wheat leaf disease monitoring for farmers.",
+        content: "Multi-image, multi-visit wheat leaf disease monitoring for farmers.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -126,9 +123,7 @@ function Landing() {
         {/* HEADER */}
         <header
           className={`sticky top-0 z-50 border-b backdrop-blur-xl transition-colors duration-300 ${
-            isDark
-              ? "border-[#294333]/80 bg-[#0b1b10]/90"
-              : "border-white/50 bg-[#f8faf3]/85"
+            isDark ? "border-[#294333]/80 bg-[#0b1b10]/90" : "border-white/50 bg-[#f8faf3]/85"
           }`}
         >
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-5 py-4">
@@ -169,19 +164,15 @@ function Landing() {
               <button
                 type="button"
                 onClick={toggleTheme}
-                aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
-                title={`Switch to ${isDark ? "light" : "dark"} mode`}
+                aria-label={t(isDark ? "common.switchToLightMode" : "common.switchToDarkMode")}
+                title={t(isDark ? "common.switchToLightMode" : "common.switchToDarkMode")}
                 className={`inline-flex size-9 items-center justify-center rounded-xl border shadow-sm transition-all duration-200 hover:scale-105 sm:size-10 ${
                   isDark
                     ? "border-[#42644b] bg-[#183322] text-[#f4d77b] hover:bg-[#25452f]"
                     : "border-[#cbdccb] bg-white text-[#176b3a] hover:bg-[#edf6eb]"
                 }`}
               >
-                {isDark ? (
-                  <Sun className="size-5" />
-                ) : (
-                  <Moon className="size-5" />
-                )}
+                {isDark ? <Sun className="size-5" /> : <Moon className="size-5" />}
               </button>
 
               <Button asChild variant="outline" size="sm">
@@ -235,7 +226,11 @@ function Landing() {
               </p>
 
               <div className="mt-8 flex flex-wrap gap-4">
-                <Button asChild size="lg" className="h-14 rounded-xl bg-[#176b3a] px-8 text-white hover:bg-[#10552d] dark:bg-[#287c46] dark:hover:bg-[#329354]">
+                <Button
+                  asChild
+                  size="lg"
+                  className="h-14 rounded-xl bg-[#176b3a] px-8 text-white hover:bg-[#10552d] dark:bg-[#287c46] dark:hover:bg-[#329354]"
+                >
                   <Link to="/signup">
                     {t("landing.nav.getStarted")}
                     <ArrowRight className="ml-2 size-5" />
@@ -252,9 +247,7 @@ function Landing() {
                       : "border-[#8eae98] bg-white/80 text-[#075b35] hover:bg-white"
                   }`}
                 >
-                  <a href="#features">
-                    {t("landing.hero.learnMore")}
-                  </a>
+                  <a href="#features">{t("landing.hero.learnMore")}</a>
                 </Button>
               </div>
 
@@ -311,9 +304,7 @@ function Landing() {
                       <span className="text-[#718075] dark:text-[#b0c5b3]">
                         {t("landing.hero.confidence")}
                       </span>
-                      <span className="font-bold text-[#087447] dark:text-[#8bd5a0]">
-                        91%
-                      </span>
+                      <span className="font-bold text-[#087447] dark:text-[#8bd5a0]">91%</span>
                     </div>
 
                     <div className="mt-2 h-2 overflow-hidden rounded-full bg-[#e4eee4] dark:bg-[#304a36]">
@@ -332,13 +323,13 @@ function Landing() {
         <section
           id="features"
           className={`border-y py-16 backdrop-blur-[3px] transition-colors duration-300 ${
-            isDark
-              ? "border-[#294333]/70 bg-[#0c1d12]/75"
-              : "border-white/50 bg-[#f4f8ed]/55"
+            isDark ? "border-[#294333]/70 bg-[#0c1d12]/75" : "border-white/50 bg-[#f4f8ed]/55"
           }`}
         >
           <div className="mx-auto max-w-7xl px-5">
-            <h2 className={`font-display text-3xl font-semibold ${isDark ? "text-[#e2f0e3]" : "text-[#102c1e]"}`}>
+            <h2
+              className={`font-display text-3xl font-semibold ${isDark ? "text-[#e2f0e3]" : "text-[#102c1e]"}`}
+            >
               {t("landing.features.heading")}
             </h2>
 
@@ -356,17 +347,23 @@ function Landing() {
                       : "border-white/80 bg-white/90 hover:border-[#c7ddc6]"
                   }`}
                 >
-                  <span className={`grid size-14 place-items-center rounded-2xl ${
-                    isDark ? "bg-[#23462e] text-[#8bd5a0]" : "bg-[#e5f3e3] text-[#087447]"
-                  }`}>
+                  <span
+                    className={`grid size-14 place-items-center rounded-2xl ${
+                      isDark ? "bg-[#23462e] text-[#8bd5a0]" : "bg-[#e5f3e3] text-[#087447]"
+                    }`}
+                  >
                     <Icon className="size-7" />
                   </span>
 
-                  <h3 className={`mt-5 font-semibold ${isDark ? "text-[#e0f0e3]" : "text-[#173c29]"}`}>
+                  <h3
+                    className={`mt-5 font-semibold ${isDark ? "text-[#e0f0e3]" : "text-[#173c29]"}`}
+                  >
                     {title}
                   </h3>
 
-                  <p className={`mt-2 text-sm leading-6 ${isDark ? "text-[#b7cabb]" : "text-[#68766c]"}`}>
+                  <p
+                    className={`mt-2 text-sm leading-6 ${isDark ? "text-[#b7cabb]" : "text-[#68766c]"}`}
+                  >
                     {text}
                   </p>
                 </div>
@@ -383,7 +380,9 @@ function Landing() {
           }`}
         >
           <div className="mx-auto max-w-7xl px-5">
-            <h2 className={`font-display text-3xl font-semibold ${isDark ? "text-[#e2f0e3]" : "text-[#102c1e]"}`}>
+            <h2
+              className={`font-display text-3xl font-semibold ${isDark ? "text-[#e2f0e3]" : "text-[#102c1e]"}`}
+            >
               {t("landing.steps.heading")}
             </h2>
 
@@ -396,24 +395,28 @@ function Landing() {
                 <li
                   key={title}
                   className={`rounded-3xl border p-6 shadow-[0_8px_25px_rgba(25,65,35,0.07)] transition duration-300 hover:-translate-y-1 hover:shadow-lg ${
-                    isDark
-                      ? "border-[#31523b] bg-[#14271c]/95"
-                      : "border-white/80 bg-white/90"
+                    isDark ? "border-[#31523b] bg-[#14271c]/95" : "border-white/80 bg-white/90"
                   }`}
                 >
-                  <span className={`inline-flex rounded-full px-3 py-1 text-xs font-bold ${
-                    isDark ? "bg-[#23462e] text-[#a8e0b2]" : "bg-[#e3f2df] text-[#075b35]"
-                  }`}>
+                  <span
+                    className={`inline-flex rounded-full px-3 py-1 text-xs font-bold ${
+                      isDark ? "bg-[#23462e] text-[#a8e0b2]" : "bg-[#e3f2df] text-[#075b35]"
+                    }`}
+                  >
                     {t("landing.steps.step")} {i + 1}
                   </span>
 
                   <Icon className="mt-5 size-7 text-[#27844e] dark:text-[#83d49b]" />
 
-                  <h3 className={`mt-4 font-semibold ${isDark ? "text-[#e0f0e3]" : "text-[#173c29]"}`}>
+                  <h3
+                    className={`mt-4 font-semibold ${isDark ? "text-[#e0f0e3]" : "text-[#173c29]"}`}
+                  >
                     {title}
                   </h3>
 
-                  <p className={`mt-2 text-sm leading-6 ${isDark ? "text-[#b7cabb]" : "text-[#68766c]"}`}>
+                  <p
+                    className={`mt-2 text-sm leading-6 ${isDark ? "text-[#b7cabb]" : "text-[#68766c]"}`}
+                  >
                     {text}
                   </p>
                 </li>
@@ -426,13 +429,13 @@ function Landing() {
         <section
           id="diseases"
           className={`border-y py-16 transition-colors duration-300 ${
-            isDark
-              ? "border-[#294333] bg-[#0b1b10]/90"
-              : "border-[#d7e7d5] bg-[#eaf3e8]/90"
+            isDark ? "border-[#294333] bg-[#0b1b10]/90" : "border-[#d7e7d5] bg-[#eaf3e8]/90"
           }`}
         >
           <div className="mx-auto max-w-7xl px-5">
-            <h2 className={`font-display text-3xl font-semibold ${isDark ? "text-[#e2f0e3]" : "text-[#123d29]"}`}>
+            <h2
+              className={`font-display text-3xl font-semibold ${isDark ? "text-[#e2f0e3]" : "text-[#123d29]"}`}
+            >
               {t("landing.diseases.heading")}
             </h2>
 
@@ -463,11 +466,15 @@ function Landing() {
                     </div>
 
                     <div className="p-5">
-                      <h3 className={`font-semibold ${isDark ? "text-[#e0f0e3]" : "text-[#173c29]"}`}>
+                      <h3
+                        className={`font-semibold ${isDark ? "text-[#e0f0e3]" : "text-[#173c29]"}`}
+                      >
                         {d.name}
                       </h3>
 
-                      <p className={`mt-2 text-sm leading-6 ${isDark ? "text-[#b7cabb]" : "text-[#617166]"}`}>
+                      <p
+                        className={`mt-2 text-sm leading-6 ${isDark ? "text-[#b7cabb]" : "text-[#617166]"}`}
+                      >
                         {d.short}
                       </p>
                     </div>
@@ -485,7 +492,9 @@ function Landing() {
           }`}
         >
           <div className="mx-auto max-w-7xl px-5">
-            <h2 className={`font-display text-3xl font-semibold ${isDark ? "text-[#e2f0e3]" : "text-[#102c1e]"}`}>
+            <h2
+              className={`font-display text-3xl font-semibold ${isDark ? "text-[#e2f0e3]" : "text-[#102c1e]"}`}
+            >
               {t("landing.cta.heading")}
             </h2>
 
@@ -493,7 +502,11 @@ function Landing() {
               {t("landing.cta.description")}
             </p>
 
-            <Button asChild size="lg" className="mt-7 h-12 rounded-xl bg-[#176b3a] px-8 text-white hover:bg-[#10552d] dark:bg-[#287c46] dark:hover:bg-[#329354]">
+            <Button
+              asChild
+              size="lg"
+              className="mt-7 h-12 rounded-xl bg-[#176b3a] px-8 text-white hover:bg-[#10552d] dark:bg-[#287c46] dark:hover:bg-[#329354]"
+            >
               <Link to="/signup">
                 {t("landing.nav.getStarted")}
                 <ArrowRight className="ml-2 size-5" />

@@ -1,7 +1,7 @@
-
 import type { ReactNode } from "react";
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "@/components/app/theme-provider";
+import { useTranslation } from "react-i18next";
 
 export function PageHeader({
   title,
@@ -13,6 +13,8 @@ export function PageHeader({
   actions?: ReactNode;
 }) {
   const { theme, toggleTheme } = useTheme();
+  const { t } = useTranslation();
+  const themeLabel = t(theme === "light" ? "common.switchToDarkMode" : "common.switchToLightMode");
 
   return (
     <div className="mb-8 flex flex-col gap-5 border-b border-border/70 pb-6 sm:flex-row sm:items-end sm:justify-between">
@@ -34,28 +36,18 @@ export function PageHeader({
         <button
           type="button"
           onClick={toggleTheme}
-          aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
-          title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+          aria-label={themeLabel}
+          title={themeLabel}
           className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-card text-foreground shadow-sm transition-colors hover:bg-accent"
         >
-          {theme === "light" ? (
-            <Moon className="h-5 w-5" />
-          ) : (
-            <Sun className="h-5 w-5" />
-          )}
+          {theme === "light" ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
         </button>
       </div>
     </div>
   );
 }
 
-export function Panel({
-  children,
-  className = "",
-}: {
-  children: ReactNode;
-  className?: string;
-}) {
+export function Panel({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
     <div
       className={`rounded-2xl border border-border/80 bg-card p-5 shadow-soft transition-shadow duration-200 sm:p-6 ${className}`}

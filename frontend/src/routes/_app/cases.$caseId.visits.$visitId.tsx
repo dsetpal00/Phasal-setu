@@ -1,11 +1,7 @@
-
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  useMutation,
-  useQuery,
-  useQueryClient,
-} from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   ArrowLeft,
   CalendarDays,
@@ -32,10 +28,9 @@ import {
   type Visit,
   type Inspection,
 } from "@/lib/api";
+import { diseaseTranslationKey } from "@/lib/diseases";
 
-export const Route = createFileRoute(
-  "/_app/cases/$caseId/visits/$visitId"
-)({
+export const Route = createFileRoute("/_app/cases/$caseId/visits/$visitId")({
   component: Result,
 });
 
@@ -49,6 +44,7 @@ interface Advice {
 }
 
 function Result() {
+  const { t } = useTranslation();
   const { caseId, visitId } = Route.useParams();
   const queryClient = useQueryClient();
 
@@ -66,7 +62,11 @@ function Result() {
     queryFn: () => api<Visit>(`/visits/${visitId}`),
   });
 
-  const { data: visitHistory = [] } = useQuery({
+  const {
+    data: visitHistory = [],
+    isLoading: visitHistoryLoading,
+    error: visitHistoryError,
+  } = useQuery({
     queryKey: ["visits", caseId],
     queryFn: () => api<Visit[]>(`/cases/${caseId}/visits`),
   });
@@ -104,8 +104,7 @@ function Result() {
 
   // Manual ML analysis: uploads do not trigger this automatically.
   const analyzeMutation = useMutation({
-    mutationFn: () =>
-      post(`/visits/${visitId}/analyze`),
+    mutationFn: () => post(`/visits/${visitId}/analyze`),
 
     onSuccess: async () => {
       await Promise.all([
@@ -122,38 +121,32 @@ function Result() {
     },
   });
 
-  const sortedVisits = [...visitHistory].sort(
-    (a, b) => a.visit_number - b.visit_number
-  );
+  const sortedVisits = [...visitHistory].sort((a, b) => a.visit_number - b.visit_number);
 
-  const currentIndex = sortedVisits.findIndex(
-    (item) => item.id === visitId
-  );
+  const currentIndex = sortedVisits.findIndex((item) => item.id === visitId);
 
-  const previousVisit =
-    currentIndex > 0 ? sortedVisits[currentIndex - 1] : null;
+  const previousVisit = currentIndex > 0 ? sortedVisits[currentIndex - 1] : null;
 
   const nextVisit =
-    currentIndex >= 0 &&
-    currentIndex < sortedVisits.length - 1
+    currentIndex >= 0 && currentIndex < sortedVisits.length - 1
       ? sortedVisits[currentIndex + 1]
       : null;
 
   const diseaseClass = visit?.assessment?.assessed_class;
 
-  const { data: adviceData } = useQuery({
+  const {
+    data: adviceData,
+    isLoading: adviceLoading,
+    error: adviceError,
+  } = useQuery({
     queryKey: ["advice", diseaseClass],
     enabled: !!diseaseClass,
-    queryFn: () =>
-      api<Advice>(
-        `/advisories?disease_class=${encodeURIComponent(diseaseClass!)}`
-      ),
+    queryFn: () => api<Advice>(`/advisories?disease_class=${encodeURIComponent(diseaseClass!)}`),
   });
 
   const totalImages = inspections.reduce(
-    (total, inspection) =>
-      total + (inspection.image_count ?? inspection.images?.length ?? 0),
-    0
+    (total, inspection) => total + (inspection.image_count ?? inspection.images?.length ?? 0),
+    0,
   );
 
   if (isLoading) {
@@ -161,9 +154,7 @@ function Result() {
       <div className="min-h-screen bg-transparent p-6">
         <div className="mx-auto max-w-7xl rounded-2xl border border-[#dce7d5] bg-white p-8 text-center shadow-sm">
           <div className="mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-4 border-[#dce7d5] border-t-[#075b35]" />
-          <p className="text-sm text-gray-600">
-            Loading visit details...
-          </p>
+          <p className="text-sm text-gray-600">{t("visitDetail.loading")}</p>
         </div>
       </div>
     );
@@ -173,12 +164,9 @@ function Result() {
     return (
       <div className="min-h-screen bg-transparent p-6">
         <div className="mx-auto max-w-7xl rounded-2xl border border-red-200 bg-white p-8 text-center shadow-sm">
-          <h2 className="text-lg font-semibold text-gray-900">
-            Unable to load visit
-          </h2>
+          <h2 className="text-lg font-semibold text-gray-900">{t("visitDetail.unableToLoad")}</h2>
           <p className="mt-2 text-sm text-gray-600">
-            {(error as Error)?.message ??
-              "The requested visit could not be found."}
+            {(error as Error)?.message ?? t("visitDetail.notFound")}
           </p>
           <Link
             to="/cases/$caseId"
@@ -186,7 +174,7 @@ function Result() {
             className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#075b35] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#064a2c]"
           >
             <ArrowLeft size={16} />
-            Back to Case
+            {t("visitDetail.backToCase")}
           </Link>
         </div>
       </div>
@@ -199,14 +187,13 @@ function Result() {
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-transparent">
       <main className="relative mx-auto w-full max-w-7xl space-y-6 px-4 py-6 sm:px-6 lg:px-8">
-
         <Link
           to="/cases/$caseId"
           params={{ caseId }}
           className="inline-flex items-center gap-2 text-sm font-medium text-[#397c43] transition hover:text-[#075b35]"
         >
           <ArrowLeft size={17} />
-          Back to Case
+          {t("visitDetail.backToCase2")}
         </Link>
 
         {/* Header */}
@@ -214,17 +201,14 @@ function Result() {
           <div>
             <div className="mb-2 flex items-center gap-2 text-sm font-medium text-[#43814a]">
               <Leaf size={17} />
-              PhasalSetu / Visit Details
+              PhasalSetu / {t("visitDetail.visitDetails")}
             </div>
 
             <h1 className="text-2xl font-bold tracking-tight text-[#183d28] sm:text-3xl">
-              Visit {visit.visit_number}
+              {t("visitDetail.visit")} {visit.visit_number}
             </h1>
 
-            <p className="mt-2 max-w-2xl text-sm text-gray-600">
-              Monitor wheat leaf conditions through separate inspections
-              recorded during this field visit.
-            </p>
+            <p className="mt-2 max-w-2xl text-sm text-gray-600">{t("visitDetail.monitorWheat")}</p>
           </div>
 
           <span
@@ -234,14 +218,10 @@ function Result() {
                 : "bg-amber-100 text-amber-800"
             }`}
           >
-            {visit.status === "analyzed" ? (
-              <CheckCircle2 size={15} />
-            ) : (
-              <Clock3 size={15} />
-            )}
+            {visit.status === "analyzed" ? <CheckCircle2 size={15} /> : <Clock3 size={15} />}
             {visit.status === "analyzed"
-              ? "Assessment Completed"
-              : "Analysis Pending"}
+              ? t("visitDetail.assessmentCompleted")
+              : t("visitDetail.analysisPending")}
           </span>
         </section>
 
@@ -249,28 +229,26 @@ function Result() {
         <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <InfoCard
             icon={<CalendarDays size={20} />}
-            title="Visit Date"
+            title={t("visitDetail.visitDate")}
             value={day(visit.observed_at)}
           />
 
           <InfoCard
             icon={<Images size={20} />}
-            title="Total Photographs"
-            value={`${totalImages} Images`}
+            title={t("visitDetail.totalPhotographs")}
+            value={`${totalImages} ${t("visitDetail.images")}`}
           />
 
           <InfoCard
             icon={<TrendingUp size={20} />}
-            title="Visit Number"
-            value={`Visit ${visit.visit_number}`}
+            title={t("visitDetail.visitNumber")}
+            value={`${t("visitDetail.visit")} ${visit.visit_number}`}
           />
         </section>
 
         {visit.notes && (
           <section className="rounded-2xl border border-[#dce7d5] bg-white p-5 shadow-sm">
-            <h2 className="font-semibold text-[#183d28]">
-              Field Visit Notes
-            </h2>
+            <h2 className="font-semibold text-[#183d28]">{t("visitDetail.fieldVisitNotes")}</h2>
             <p className="mt-3 whitespace-pre-wrap text-sm leading-7 text-gray-600">
               {visit.notes}
             </p>
@@ -284,12 +262,10 @@ function Result() {
               <div className="flex items-center gap-2">
                 <Images className="text-[#397c43]" size={22} />
                 <h2 className="text-lg font-bold text-[#183d28]">
-                  Visit Inspections
+                  {t("visitDetail.visitInspections")}
                 </h2>
               </div>
-              <p className="mt-1 text-sm text-gray-500">
-                Record and monitor wheat leaf photographs across inspection dates.
-              </p>
+              <p className="mt-1 text-sm text-gray-500">{t("visitDetail.recordMonitor")}</p>
             </div>
 
             <button
@@ -301,14 +277,14 @@ function Result() {
               className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#075b35] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#064a2c]"
             >
               {showCreateForm ? <X size={17} /> : <Plus size={17} />}
-              {showCreateForm ? "Cancel" : "Add Inspection"}
+              {showCreateForm ? t("visitDetail.cancel") : t("visitDetail.addInspection")}
             </button>
           </div>
 
           {showCreateForm && (
             <div className="mb-6 rounded-xl border border-[#dce7d5] bg-[#f8faf6] p-5">
               <h3 className="font-semibold text-[#244b32]">
-                Create New Inspection
+                {t("visitDetail.createNewInspection")}
               </h3>
 
               <form
@@ -317,7 +293,7 @@ function Result() {
                   event.preventDefault();
 
                   if (!inspectionDate) {
-                    setCreateError("Please select an inspection date.");
+                    setCreateError(t("visitDetail.selectDate"));
                     return;
                   }
 
@@ -329,7 +305,7 @@ function Result() {
                     htmlFor="inspection-date"
                     className="mb-2 block text-sm font-medium text-[#244b32]"
                   >
-                    Inspection Date
+                    {t("visitDetail.inspectionDate")}
                   </label>
 
                   <input
@@ -337,9 +313,7 @@ function Result() {
                     type="date"
                     required
                     value={inspectionDate}
-                    onChange={(event) =>
-                      setInspectionDate(event.target.value)
-                    }
+                    onChange={(event) => setInspectionDate(event.target.value)}
                     className="w-full rounded-lg border border-[#cbdcc5] bg-white px-3 py-2.5 text-sm outline-none focus:border-[#43814a] focus:ring-2 focus:ring-[#43814a]/15"
                   />
                 </div>
@@ -349,7 +323,7 @@ function Result() {
                     htmlFor="inspection-notes"
                     className="mb-2 block text-sm font-medium text-[#244b32]"
                   >
-                    Notes (Optional)
+                    {t("visitDetail.notesOptional")}
                   </label>
 
                   <input
@@ -357,19 +331,13 @@ function Result() {
                     type="text"
                     maxLength={2000}
                     value={inspectionNotes}
-                    onChange={(event) =>
-                      setInspectionNotes(event.target.value)
-                    }
-                    placeholder="Enter inspection observations"
+                    onChange={(event) => setInspectionNotes(event.target.value)}
+                    placeholder={t("visitDetail.enterObservations")}
                     className="w-full rounded-lg border border-[#cbdcc5] bg-white px-3 py-2.5 text-sm outline-none focus:border-[#43814a] focus:ring-2 focus:ring-[#43814a]/15"
                   />
                 </div>
 
-                {createError && (
-                  <p className="text-sm text-red-600 sm:col-span-2">
-                    {createError}
-                  </p>
-                )}
+                {createError && <p className="text-sm text-red-600 sm:col-span-2">{createError}</p>}
 
                 <div className="flex justify-end sm:col-span-2">
                   <button
@@ -378,8 +346,8 @@ function Result() {
                     className="rounded-lg bg-[#075b35] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#064a2c] disabled:opacity-60"
                   >
                     {createMutation.isPending
-                      ? "Creating..."
-                      : "Create Inspection"}
+                      ? t("visitDetail.creating")
+                      : t("visitDetail.createInspection")}
                   </button>
                 </div>
               </form>
@@ -388,14 +356,13 @@ function Result() {
 
           {inspectionsLoading && (
             <p className="py-8 text-center text-sm text-gray-500">
-              Loading inspections...
+              {t("visitDetail.loadingInspections")}
             </p>
           )}
 
           {inspectionsError && (
             <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
-              Unable to load inspections:{" "}
-              {(inspectionsError as Error).message}
+              {t("visitDetail.unableInspections")}: {(inspectionsError as Error).message}
             </div>
           )}
 
@@ -404,9 +371,7 @@ function Result() {
             (inspections.length > 0 ? (
               <div className="space-y-5">
                 {[...inspections]
-                  .sort((a, b) =>
-                    b.inspection_date.localeCompare(a.inspection_date)
-                  )
+                  .sort((a, b) => b.inspection_date.localeCompare(a.inspection_date))
                   .map((inspection) => (
                     <InspectionCard
                       key={inspection.id}
@@ -417,15 +382,12 @@ function Result() {
               </div>
             ) : (
               <div className="rounded-xl border border-dashed border-[#cbdcc5] bg-[#f8faf6] px-5 py-12 text-center">
-                <CalendarDays
-                  size={36}
-                  className="mx-auto text-[#83a583]"
-                />
+                <CalendarDays size={36} className="mx-auto text-[#83a583]" />
                 <h3 className="mt-3 font-semibold text-[#244b32]">
-                  No inspections yet
+                  {t("visitDetail.noInspectionsYet")}
                 </h3>
                 <p className="mt-1 text-sm text-gray-500">
-                  Create your first inspection to start recording photographs.
+                  {t("visitDetail.createFirstInspection")}
                 </p>
               </div>
             ))}
@@ -438,30 +400,20 @@ function Result() {
               <div className="flex items-center gap-2">
                 <TrendingUp size={21} className="text-[#397c43]" />
                 <h2 className="text-lg font-bold text-[#183d28]">
-                  Disease Analysis
+                  {t("visitDetail.diseaseAnalysis")}
                 </h2>
               </div>
 
               <p className="mt-2 max-w-xl text-sm leading-6 text-gray-600">
-                Run machine learning analysis on this visit's uploaded
-                inspection photographs. Uploading images does not
-                automatically start analysis.
+                {t("visitDetail.runMLAnalysis")}
               </p>
             </div>
 
             <button
               type="button"
-              disabled={
-                analyzeMutation.isPending ||
-                totalImages === 0 ||
-                visit.status !== "open"
-              }
+              disabled={analyzeMutation.isPending || totalImages === 0 || visit.status !== "open"}
               onClick={() => {
-                if (
-                  window.confirm(
-                    "Are you sure you want to analyze this visit?"
-                  )
-                ) {
+                if (window.confirm(t("visitDetail.areYouSure"))) {
                   analyzeMutation.mutate();
                 }
               }}
@@ -469,35 +421,29 @@ function Result() {
             >
               <TrendingUp size={18} />
               {analyzeMutation.isPending
-                ? "Analyzing..."
+                ? t("visitDetail.analyzing")
                 : visit.status === "analyzed"
-                  ? "Already Analyzed"
-                  : "Analyze Visit"}
+                  ? t("visitDetail.alreadyAnalyzed")
+                  : t("visitDetail.analyzeVisit")}
             </button>
           </div>
 
           {totalImages === 0 && (
-            <p className="mt-3 text-xs text-amber-700">
-              Upload inspection photographs before running analysis.
-            </p>
+            <p className="mt-3 text-xs text-amber-700">{t("visitDetail.uploadBeforeAnalysis")}</p>
           )}
 
           {visit.status === "analyzed" && (
-            <p className="mt-3 text-xs text-green-700">
-              This visit has already been analyzed.
-            </p>
+            <p className="mt-3 text-xs text-green-700">{t("visitDetail.alreadyAnalyzedNote")}</p>
           )}
 
           {analyzeMutation.isError && (
             <p className="mt-3 text-sm text-red-600">
-              Analysis failed: {(analyzeMutation.error as Error).message}
+              {t("visitDetail.analysisFailed")} {(analyzeMutation.error as Error).message}
             </p>
           )}
 
           {analyzeMutation.isSuccess && (
-            <p className="mt-3 text-sm text-green-700">
-              Analysis request completed successfully.
-            </p>
+            <p className="mt-3 text-sm text-green-700">{t("visitDetail.analysisSuccess")}</p>
           )}
         </section>
 
@@ -507,24 +453,22 @@ function Result() {
             <div className="mb-5 flex items-center gap-2">
               <Leaf className="text-[#397c43]" size={21} />
               <h2 className="text-lg font-bold text-[#183d28]">
-                Disease Assessment
+                {t("visitDetail.diseaseAssessment")}
               </h2>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="rounded-xl bg-[#f3f8ef] p-5">
-                <p className="text-sm text-gray-500">
-                  Detected Disease
-                </p>
+                <p className="text-sm text-gray-500">{t("visitDetail.detectedDisease")}</p>
                 <p className="mt-2 text-xl font-bold capitalize text-[#245b35]">
-                  {label(assessment.assessed_class)}
+                  {t(`diseases.${diseaseTranslationKey(assessment.assessed_class)}`, {
+                    defaultValue: label(assessment.assessed_class),
+                  })}
                 </p>
               </div>
 
               <div className="rounded-xl bg-[#f3f8ef] p-5">
-                <p className="text-sm text-gray-500">
-                  Model Confidence
-                </p>
+                <p className="text-sm text-gray-500">{t("visitDetail.modelConfidence")}</p>
                 <p className="mt-2 text-xl font-bold text-[#245b35]">
                   {pct(assessment.aggregated_class_probability)}
                 </p>
@@ -533,23 +477,16 @@ function Result() {
 
             {assessment.evidence_notes && (
               <div className="mt-4 rounded-xl border border-[#e1e9dc] p-4">
-                <h3 className="font-semibold text-[#244b32]">
-                  Evidence Notes
-                </h3>
-                <p className="mt-2 text-sm leading-7 text-gray-600">
-                  {assessment.evidence_notes}
-                </p>
+                <h3 className="font-semibold text-[#244b32]">{t("visitDetail.evidenceNotes")}</h3>
+                <p className="mt-2 text-sm leading-7 text-gray-600">{assessment.evidence_notes}</p>
               </div>
             )}
           </section>
         ) : (
           <section className="rounded-2xl border border-amber-200 bg-amber-50 p-5 shadow-sm">
-            <h2 className="font-bold text-amber-900">
-              Disease Analysis Pending
-            </h2>
+            <h2 className="font-bold text-amber-900">{t("visitDetail.diseaseAnalysisPending")}</h2>
             <p className="mt-2 text-sm leading-6 text-amber-800">
-              Disease classification and assessment will appear here
-              after successful analysis.
+              {t("visitDetail.classificationPending")}
             </p>
           </section>
         )}
@@ -558,22 +495,18 @@ function Result() {
         {assessment?.assessed_class && advisory && (
           <section className="rounded-2xl border border-[#dce7d5] bg-white p-5 shadow-sm sm:p-6">
             <h2 className="text-lg font-bold text-[#183d28]">
-              Disease Management Guidance
+              {t("visitDetail.diseaseManagement")}
             </h2>
 
             <div className="mt-4 space-y-4">
               <div>
-                <h3 className="font-semibold text-[#397c43]">
-                  {advisory.title}
-                </h3>
-                <p className="mt-2 text-sm leading-7 text-gray-600">
-                  {advisory.summary}
-                </p>
+                <h3 className="font-semibold text-[#397c43]">{advisory.title}</h3>
+                <p className="mt-2 text-sm leading-7 text-gray-600">{advisory.summary}</p>
               </div>
 
               <div className="rounded-xl bg-[#f3f8ef] p-4">
                 <h3 className="font-semibold text-[#244b32]">
-                  Management Guidance
+                  {t("visitDetail.managementGuidance")}
                 </h3>
                 <p className="mt-2 text-sm leading-7 text-gray-600">
                   {advisory.management_guidance}
@@ -582,23 +515,36 @@ function Result() {
 
               {advisory.limitations && (
                 <p className="text-xs leading-6 text-gray-500">
-                  Limitations: {advisory.limitations}
+                  {t("visitDetail.limitations")} {advisory.limitations}
                 </p>
               )}
             </div>
           </section>
         )}
 
+        {assessment?.assessed_class && adviceLoading && (
+          <p className="text-sm text-muted-foreground">{t("visitDetail.loadingAdvisory")}</p>
+        )}
+        {assessment?.assessed_class && adviceError && (
+          <p className="text-sm text-red-600">
+            {t("visitDetail.advisoryError")}: {adviceError.message}
+          </p>
+        )}
+
         {/* Visit history */}
         <section className="rounded-2xl border border-[#dce7d5] bg-white p-5 shadow-sm sm:p-6">
           <div className="mb-5 flex items-center gap-2">
             <TrendingUp className="text-[#397c43]" size={21} />
-            <h2 className="text-lg font-bold text-[#183d28]">
-              Visit History
-            </h2>
+            <h2 className="text-lg font-bold text-[#183d28]">{t("visitDetail.visitHistory")}</h2>
           </div>
 
-          {sortedVisits.length > 0 ? (
+          {visitHistoryLoading ? (
+            <p className="text-sm text-gray-500">{t("visitDetail.loadingVisitHistory")}</p>
+          ) : visitHistoryError ? (
+            <p className="text-sm text-red-600">
+              {t("visitDetail.visitHistoryError")}: {visitHistoryError.message}
+            </p>
+          ) : sortedVisits.length > 0 ? (
             <div className="space-y-3">
               {sortedVisits.map((item) => {
                 const isCurrent = item.id === visitId;
@@ -607,30 +553,26 @@ function Result() {
                   <div
                     key={item.id}
                     className={`flex flex-col justify-between gap-3 rounded-xl border p-4 sm:flex-row sm:items-center ${
-                      isCurrent
-                        ? "border-[#76a879] bg-[#f2f8ef]"
-                        : "border-[#e1e9dc] bg-white"
+                      isCurrent ? "border-[#76a879] bg-[#f2f8ef]" : "border-[#e1e9dc] bg-white"
                     }`}
                   >
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
                         <p className="font-semibold text-[#244b32]">
-                          Visit {item.visit_number}
+                          {t("visitDetail.visit")} {item.visit_number}
                         </p>
 
                         {isCurrent && (
                           <span className="rounded-full bg-[#dcefd8] px-2.5 py-1 text-xs font-semibold text-[#27613a]">
-                            Current Visit
+                            {t("visitDetail.currentVisit")}
                           </span>
                         )}
                       </div>
 
-                      <p className="mt-1 text-sm text-gray-500">
-                        {day(item.observed_at)}
-                      </p>
+                      <p className="mt-1 text-sm text-gray-500">{day(item.observed_at)}</p>
 
                       <p className="mt-1 text-xs text-gray-500">
-                        {item.image_count} photographs
+                        {item.image_count} {t("visitDetail.photographs")}
                       </p>
                     </div>
 
@@ -643,7 +585,7 @@ function Result() {
                         }}
                         className="inline-flex w-fit items-center gap-2 rounded-lg border border-[#397c43] px-3 py-2 text-sm font-medium text-[#397c43] transition hover:bg-[#edf5e9]"
                       >
-                        View Visit
+                        {t("visitDetail.viewVisit")}
                       </Link>
                     )}
                   </div>
@@ -651,9 +593,7 @@ function Result() {
               })}
             </div>
           ) : (
-            <p className="text-sm text-gray-500">
-              No visit history is available.
-            </p>
+            <p className="text-sm text-gray-500">{t("visitDetail.noVisitHistory")}</p>
           )}
         </section>
 
@@ -669,7 +609,7 @@ function Result() {
               className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#cbdcc5] bg-white px-4 py-3 text-sm font-medium text-[#397c43] hover:bg-[#edf5e9]"
             >
               <ArrowLeft size={16} />
-              Previous Visit
+              {t("visitDetail.previousVisit")}
             </Link>
           ) : (
             <span />
@@ -684,7 +624,7 @@ function Result() {
               }}
               className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#075b35] px-4 py-3 text-sm font-medium text-white hover:bg-[#064a2c]"
             >
-              Next Visit
+              {t("visitDetail.nextVisit")}
               <TrendingUp size={16} />
             </Link>
           )}
@@ -703,6 +643,7 @@ function InspectionCard({
   inspection: Inspection;
   visitNumber: number;
 }) {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const [uploadError, setUploadError] = useState("");
   const [uploadSuccess, setUploadSuccess] = useState("");
@@ -712,12 +653,11 @@ function InspectionCard({
   const remaining = Math.max(0, 4 - imageCount);
 
   const uploadMutation = useMutation({
-    mutationFn: (files: File[]) =>
-      uploadInspectionImages(inspection.id, files),
+    mutationFn: (files: File[]) => uploadInspectionImages(inspection.id, files),
 
     onSuccess: async () => {
       setUploadError("");
-      setUploadSuccess("Images uploaded successfully.");
+      setUploadSuccess(t("visitDetail.uploadSuccess"));
 
       await Promise.all([
         queryClient.invalidateQueries({
@@ -735,28 +675,21 @@ function InspectionCard({
     },
   });
 
-  function handleFileChange(
-    event: React.ChangeEvent<HTMLInputElement>
-  ) {
+  function handleFileChange(event: React.ChangeEvent<HTMLInputElement>) {
     const files = Array.from(event.target.files ?? []);
     event.target.value = "";
 
     if (files.length === 0) return;
 
     if (files.length > remaining) {
-      setUploadError(
-        `You can upload only ${remaining} more image(s) to this inspection.`
-      );
+      setUploadError(t("visitDetail.tooManyFiles", { remaining }));
       return;
     }
 
-    const invalidFile = files.find(
-      (file) =>
-        !["image/jpeg", "image/png"].includes(file.type)
-    );
+    const invalidFile = files.find((file) => !["image/jpeg", "image/png"].includes(file.type));
 
     if (invalidFile) {
-      setUploadError("Only JPEG and PNG images are supported.");
+      setUploadError(t("visitDetail.onlyJpegPng"));
       return;
     }
 
@@ -771,24 +704,18 @@ function InspectionCard({
         <div>
           <div className="flex items-center gap-2">
             <CalendarDays size={18} className="text-[#397c43]" />
-            <h3 className="font-bold text-[#244b32]">
-              Inspection
-            </h3>
+            <h3 className="font-bold text-[#244b32]">{t("visitDetail.inspection")}</h3>
           </div>
 
           <p className="mt-1 text-sm font-medium text-[#397c43]">
             {day(inspection.inspection_date)}
           </p>
 
-          {inspection.notes && (
-            <p className="mt-2 text-sm text-gray-600">
-              {inspection.notes}
-            </p>
-          )}
+          {inspection.notes && <p className="mt-2 text-sm text-gray-600">{inspection.notes}</p>}
         </div>
 
         <span className="w-fit rounded-full bg-[#edf5e9] px-3 py-1.5 text-xs font-semibold text-[#397c43]">
-          {imageCount} / 4 Images
+          {imageCount} / 4 {t("visitDetail.images")}
         </span>
       </div>
 
@@ -802,32 +729,26 @@ function InspectionCard({
               >
                 <AuthImage
                   id={image.id}
+                  alt={t("visitDetail.leafImageNumber", { number: index + 1 })}
                   className="h-52 w-full object-cover"
                 />
 
                 <div className="border-t border-[#e1e9dc] px-4 py-3">
                   <p className="text-sm font-medium text-[#244b32]">
-                    Wheat Leaf Image {index + 1}
+                    {t("visitDetail.leafImageNumber", { number: index + 1 })}
                   </p>
-                  <p className="mt-1 text-xs text-gray-500">
-                    Visit {visitNumber}
-                  </p>
+                  <p className="mt-1 text-xs text-gray-500">Visit {visitNumber}</p>
                 </div>
               </div>
             ))}
           </div>
         ) : (
           <div className="rounded-xl border border-dashed border-[#cbdcc5] bg-[#f8faf6] px-5 py-10 text-center">
-            <Images
-              size={32}
-              className="mx-auto text-[#83a583]"
-            />
+            <Images size={32} className="mx-auto text-[#83a583]" />
             <h4 className="mt-3 font-semibold text-[#244b32]">
-              No photographs yet
+              {t("visitDetail.noPhotographsYet")}
             </h4>
-            <p className="mt-1 text-sm text-gray-500">
-              Upload wheat leaf photographs for this inspection.
-            </p>
+            <p className="mt-1 text-sm text-gray-500">{t("visitDetail.uploadPhotographs")}</p>
           </div>
         )}
 
@@ -836,8 +757,8 @@ function InspectionCard({
             <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[#075b35] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#064a2c]">
               <Upload size={17} />
               {uploadMutation.isPending
-                ? "Uploading..."
-                : "Upload Images"}
+                ? t("visitDetail.uploading")
+                : t("visitDetail.uploadImages")}
 
               <input
                 type="file"
@@ -850,34 +771,24 @@ function InspectionCard({
             </label>
 
             <p className="mt-2 text-xs text-gray-500">
-              JPEG and PNG only. You can add {remaining} more image(s).
+              {t("visitDetail.jpegPngOnly", { remaining })}
             </p>
           </div>
         )}
 
         {remaining === 0 && (
           <p className="mt-4 rounded-lg bg-[#edf5e9] p-3 text-sm font-medium text-[#397c43]">
-            Maximum of 4 images reached for this inspection.
+            {t("visitDetail.maxImagesReached")}
           </p>
         )}
 
         {uploadMutation.isPending && (
-          <p className="mt-3 text-sm text-gray-500">
-            Uploading images. Please wait...
-          </p>
+          <p className="mt-3 text-sm text-gray-500">{t("visitDetail.uploadingWait")}</p>
         )}
 
-        {uploadError && (
-          <p className="mt-3 text-sm text-red-600">
-            {uploadError}
-          </p>
-        )}
+        {uploadError && <p className="mt-3 text-sm text-red-600">{uploadError}</p>}
 
-        {uploadSuccess && (
-          <p className="mt-3 text-sm text-green-700">
-            {uploadSuccess}
-          </p>
-        )}
+        {uploadSuccess && <p className="mt-3 text-sm text-green-700">{uploadSuccess}</p>}
       </div>
     </article>
   );
@@ -885,29 +796,15 @@ function InspectionCard({
 
 // ---------------- INFORMATION CARD ----------------
 
-function InfoCard({
-  icon,
-  title,
-  value,
-}: {
-  icon: React.ReactNode;
-  title: string;
-  value: string;
-}) {
+function InfoCard({ icon, title, value }: { icon: React.ReactNode; title: string; value: string }) {
   return (
     <div className="rounded-2xl border border-[#dce7d5] bg-white p-5 shadow-sm">
       <div className="flex items-center gap-3">
-        <div className="rounded-xl bg-[#edf5e9] p-3 text-[#397c43]">
-          {icon}
-        </div>
+        <div className="rounded-xl bg-[#edf5e9] p-3 text-[#397c43]">{icon}</div>
 
         <div className="min-w-0">
-          <p className="text-xs font-medium text-gray-500">
-            {title}
-          </p>
-          <p className="mt-1 truncate font-semibold text-[#244b32]">
-            {value}
-          </p>
+          <p className="text-xs font-medium text-gray-500">{title}</p>
+          <p className="mt-1 truncate font-semibold text-[#244b32]">{value}</p>
         </div>
       </div>
     </div>

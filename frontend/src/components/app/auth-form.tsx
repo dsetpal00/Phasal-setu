@@ -1,19 +1,8 @@
-
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, type ComponentProps } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
-import {
-  Sun,
-  Moon,
-  Eye,
-  EyeOff,
-  Wheat,
-  Leaf,
-  ChevronDown,
-  MapPin,
-  Search,
-} from "lucide-react";
+import { Sun, Moon, Eye, EyeOff, Wheat, Leaf, ChevronDown, MapPin, Search } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -21,6 +10,8 @@ import { actions } from "@/lib/store";
 import { post, setToken } from "@/lib/api";
 import { LanguageSwitcher } from "@/components/app/language-switcher";
 import { useTheme } from "@/components/app/theme-provider";
+import PhoneInput, { isValidPhoneNumber } from "react-phone-number-input";
+import "react-phone-number-input/style.css";
 
 interface Auth {
   access_token: string;
@@ -35,65 +26,292 @@ interface Auth {
 }
 
 const districtSuggestions = [
-  "Agar Malwa", "Agra", "Ahmedabad", "Ahmednagar", "Ajmer",
-  "Aligarh", "Alirajpur", "Allahabad", "Amravati", "Amritsar",
-  "Anand", "Anantapur", "Anuppur", "Araria", "Aurangabad",
-  "Azamgarh", "Bageshwar", "Bahraich", "Balaghat", "Baleshwar",
-  "Ballia", "Banda", "Bangalore Urban", "Bankura", "Barabanki",
-  "Baran", "Bareilly", "Barwani", "Bastar", "Bathinda",
-  "Begusarai", "Belgaum", "Betul", "Bhagalpur", "Bharatpur",
-  "Bharuch", "Bhavnagar", "Bhilwara", "Bhiwani", "Bhopal",
-  "Bidar", "Bijapur", "Bikaner", "Bilaspur", "Bokaro",
-  "Bulandshahr", "Buldhana", "Bundi", "Burhanpur", "Chandauli",
-  "Chandigarh", "Chhindwara", "Chitradurga", "Chittorgarh",
-  "Churu", "Coimbatore", "Cuddalore", "Cuttack", "Dahod",
-  "Daman", "Darbhanga", "Dausa", "Davanagere", "Dehradun",
-  "Delhi", "Deoria", "Dewas", "Dhamtari", "Dhar",
-  "Dharwad", "Dindigul", "Dindori", "Durg", "East Delhi",
-  "East Singhbhum", "Etah", "Etawah", "Faridabad", "Farrukhabad",
-  "Fatehpur", "Firozabad", "Gandhinagar", "Gaya", "Ghaziabad",
-  "Ghazipur", "Giridih", "Gonda", "Gondia", "Gorakhpur",
-  "Guna", "Guntur", "Gurdaspur", "Gurugram", "Gwalior",
-  "Harda", "Haridwar", "Hassan", "Hathras", "Hazaribagh",
-  "Hoshangabad", "Howrah", "Hyderabad", "Indore", "Jabalpur",
-  "Jagatsinghpur", "Jaipur", "Jaisalmer", "Jalandhar", "Jalgaon",
-  "Jalna", "Jammu", "Jamnagar", "Jamtara", "Janjgir-Champa",
-  "Jashpur", "Jaunpur", "Jehanabad", "Jhansi", "Jharsuguda",
-  "Jhunjhunu", "Jind", "Jodhpur", "Junagadh", "Kachchh",
-  "Kaimur", "Kaithal", "Kalahandi", "Kamrup", "Kannauj",
-  "Kannur", "Kanpur Dehat", "Kanpur Nagar", "Kapurthala",
-  "Karauli", "Karnal", "Katni", "Kendrapara", "Khargone",
-  "Khandwa", "Khordha", "Kochi", "Kolhapur", "Kolkata",
-  "Koppal", "Korba", "Koriya", "Kota", "Kottayam",
-  "Kozhikode", "Krishna", "Kullu", "Kurnool", "Kurukshetra",
-  "Lakhimpur Kheri", "Lalitpur", "Latur", "Lucknow", "Ludhiana",
-  "Madurai", "Mahasamund", "Mahbubnagar", "Mainpuri", "Malappuram",
-  "Mandla", "Mandsaur", "Mandya", "Mathura", "Mau",
-  "Meerut", "Mirzapur", "Moradabad", "Morena", "Mumbai",
-  "Munger", "Muzaffarnagar", "Muzaffarpur", "Mysuru", "Nagapattinam",
-  "Nagaur", "Nagpur", "Nainital", "Nanded", "Nandurbar",
-  "Narmadapuram", "Nashik", "Nawada", "Neemuch", "Nellore",
-  "New Delhi", "Nilgiris", "Nizamabad", "Noida", "North Delhi",
-  "Osmanabad", "Palakkad", "Palwal", "Panchkula", "Panipat",
-  "Panna", "Parbhani", "Paschim Medinipur", "Patiala", "Patna",
-  "Pauri Garhwal", "Pilibhit", "Pithoragarh", "Pratapgarh", "Pune",
-  "Purba Medinipur", "Puri", "Raebareli", "Raichur", "Raigarh",
-  "Raipur", "Rajgarh", "Rajkot", "Rajnandgaon", "Rajsamand",
-  "Ramanagara", "Ramanathapuram", "Rampur", "Ranchi", "Ratlam",
-  "Ratnagiri", "Rewa", "Rohtak", "Rourkela", "Rudraprayag",
-  "Sagar", "Saharanpur", "Saharsa", "Salem", "Samastipur",
-  "Sambalpur", "Sangli", "Sangrur", "Satara", "Satna",
-  "Sehore", "Seoni", "Shahdol", "Shajapur", "Sheopur",
-  "Shimla", "Shivpuri", "Sikar", "Siliguri", "Singrauli",
-  "Sitamarhi", "Sitapur", "Siwan", "Solan", "Solapur",
-  "Sonipat", "Srinagar", "Surat", "Surendranagar", "Thane",
-  "Thanjavur", "Thiruvananthapuram", "Thrissur", "Tikamgarh",
-  "Tiruchirappalli", "Tirunelveli", "Tiruppur", "Udaipur",
-  "Udhampur", "Ujjain", "Una", "Unnao", "Vadodara",
-  "Valsad", "Varanasi", "Vellore", "Vidisha", "Visakhapatnam",
-  "Warangal", "Wardha", "Washim", "Wayanad", "West Delhi",
-  "Yamunanagar", "Yavatmal",
+  "Agar Malwa",
+  "Agra",
+  "Ahmedabad",
+  "Ahmednagar",
+  "Ajmer",
+  "Aligarh",
+  "Alirajpur",
+  "Allahabad",
+  "Amravati",
+  "Amritsar",
+  "Anand",
+  "Anantapur",
+  "Anuppur",
+  "Araria",
+  "Aurangabad",
+  "Azamgarh",
+  "Bageshwar",
+  "Bahraich",
+  "Balaghat",
+  "Baleshwar",
+  "Ballia",
+  "Banda",
+  "Bangalore Urban",
+  "Bankura",
+  "Barabanki",
+  "Baran",
+  "Bareilly",
+  "Barwani",
+  "Bastar",
+  "Bathinda",
+  "Begusarai",
+  "Belgaum",
+  "Betul",
+  "Bhagalpur",
+  "Bharatpur",
+  "Bharuch",
+  "Bhavnagar",
+  "Bhilwara",
+  "Bhiwani",
+  "Bhopal",
+  "Bidar",
+  "Bijapur",
+  "Bikaner",
+  "Bilaspur",
+  "Bokaro",
+  "Bulandshahr",
+  "Buldhana",
+  "Bundi",
+  "Burhanpur",
+  "Chandauli",
+  "Chandigarh",
+  "Chhindwara",
+  "Chitradurga",
+  "Chittorgarh",
+  "Churu",
+  "Coimbatore",
+  "Cuddalore",
+  "Cuttack",
+  "Dahod",
+  "Daman",
+  "Darbhanga",
+  "Dausa",
+  "Davanagere",
+  "Dehradun",
+  "Delhi",
+  "Deoria",
+  "Dewas",
+  "Dhamtari",
+  "Dhar",
+  "Dharwad",
+  "Dindigul",
+  "Dindori",
+  "Durg",
+  "East Delhi",
+  "East Singhbhum",
+  "Etah",
+  "Etawah",
+  "Faridabad",
+  "Farrukhabad",
+  "Fatehpur",
+  "Firozabad",
+  "Gandhinagar",
+  "Gaya",
+  "Ghaziabad",
+  "Ghazipur",
+  "Giridih",
+  "Gonda",
+  "Gondia",
+  "Gorakhpur",
+  "Guna",
+  "Guntur",
+  "Gurdaspur",
+  "Gurugram",
+  "Gwalior",
+  "Harda",
+  "Haridwar",
+  "Hassan",
+  "Hathras",
+  "Hazaribagh",
+  "Hoshangabad",
+  "Howrah",
+  "Hyderabad",
+  "Indore",
+  "Jabalpur",
+  "Jagatsinghpur",
+  "Jaipur",
+  "Jaisalmer",
+  "Jalandhar",
+  "Jalgaon",
+  "Jalna",
+  "Jammu",
+  "Jamnagar",
+  "Jamtara",
+  "Janjgir-Champa",
+  "Jashpur",
+  "Jaunpur",
+  "Jehanabad",
+  "Jhansi",
+  "Jharsuguda",
+  "Jhunjhunu",
+  "Jind",
+  "Jodhpur",
+  "Junagadh",
+  "Kachchh",
+  "Kaimur",
+  "Kaithal",
+  "Kalahandi",
+  "Kamrup",
+  "Kannauj",
+  "Kannur",
+  "Kanpur Dehat",
+  "Kanpur Nagar",
+  "Kapurthala",
+  "Karauli",
+  "Karnal",
+  "Katni",
+  "Kendrapara",
+  "Khargone",
+  "Khandwa",
+  "Khordha",
+  "Kochi",
+  "Kolhapur",
+  "Kolkata",
+  "Koppal",
+  "Korba",
+  "Koriya",
+  "Kota",
+  "Kottayam",
+  "Kozhikode",
+  "Krishna",
+  "Kullu",
+  "Kurnool",
+  "Kurukshetra",
+  "Lakhimpur Kheri",
+  "Lalitpur",
+  "Latur",
+  "Lucknow",
+  "Ludhiana",
+  "Madurai",
+  "Mahasamund",
+  "Mahbubnagar",
+  "Mainpuri",
+  "Malappuram",
+  "Mandla",
+  "Mandsaur",
+  "Mandya",
+  "Mathura",
+  "Mau",
+  "Meerut",
+  "Mirzapur",
+  "Moradabad",
+  "Morena",
+  "Mumbai",
+  "Munger",
+  "Muzaffarnagar",
+  "Muzaffarpur",
+  "Mysuru",
+  "Nagapattinam",
+  "Nagaur",
+  "Nagpur",
+  "Nainital",
+  "Nanded",
+  "Nandurbar",
+  "Narmadapuram",
+  "Nashik",
+  "Nawada",
+  "Neemuch",
+  "Nellore",
+  "New Delhi",
+  "Nilgiris",
+  "Nizamabad",
+  "Noida",
+  "North Delhi",
+  "Osmanabad",
+  "Palakkad",
+  "Palwal",
+  "Panchkula",
+  "Panipat",
+  "Panna",
+  "Parbhani",
+  "Paschim Medinipur",
+  "Patiala",
+  "Patna",
+  "Pauri Garhwal",
+  "Pilibhit",
+  "Pithoragarh",
+  "Pratapgarh",
+  "Pune",
+  "Purba Medinipur",
+  "Puri",
+  "Raebareli",
+  "Raichur",
+  "Raigarh",
+  "Raipur",
+  "Rajgarh",
+  "Rajkot",
+  "Rajnandgaon",
+  "Rajsamand",
+  "Ramanagara",
+  "Ramanathapuram",
+  "Rampur",
+  "Ranchi",
+  "Ratlam",
+  "Ratnagiri",
+  "Rewa",
+  "Rohtak",
+  "Rourkela",
+  "Rudraprayag",
+  "Sagar",
+  "Saharanpur",
+  "Saharsa",
+  "Salem",
+  "Samastipur",
+  "Sambalpur",
+  "Sangli",
+  "Sangrur",
+  "Satara",
+  "Satna",
+  "Sehore",
+  "Seoni",
+  "Shahdol",
+  "Shajapur",
+  "Sheopur",
+  "Shimla",
+  "Shivpuri",
+  "Sikar",
+  "Siliguri",
+  "Singrauli",
+  "Sitamarhi",
+  "Sitapur",
+  "Siwan",
+  "Solan",
+  "Solapur",
+  "Sonipat",
+  "Srinagar",
+  "Surat",
+  "Surendranagar",
+  "Thane",
+  "Thanjavur",
+  "Thiruvananthapuram",
+  "Thrissur",
+  "Tikamgarh",
+  "Tiruchirappalli",
+  "Tirunelveli",
+  "Tiruppur",
+  "Udaipur",
+  "Udhampur",
+  "Ujjain",
+  "Una",
+  "Unnao",
+  "Vadodara",
+  "Valsad",
+  "Varanasi",
+  "Vellore",
+  "Vidisha",
+  "Visakhapatnam",
+  "Warangal",
+  "Wardha",
+  "Washim",
+  "Wayanad",
+  "West Delhi",
+  "Yamunanagar",
+  "Yavatmal",
 ];
+
+const NAME_REGEX = /^(?=.{2,120}$)\p{L}+(?:[ .'-]\p{L}+)*$/u;
 
 export function AuthForm({ mode }: { mode: "login" | "signup" }) {
   const signup = mode === "signup";
@@ -104,36 +322,50 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
   const { theme, toggleTheme } = useTheme();
   const darkMode = theme === "dark";
   const [showPassword, setShowPassword] = useState(false);
+  const [phoneNumber, setPhoneNumber] = useState<ComponentProps<typeof PhoneInput>["value"]>();
 
   const [district, setDistrict] = useState("");
   const [districtOpen, setDistrictOpen] = useState(false);
 
+  const districtQuery = district.trim();
   const filteredDistricts = districtSuggestions
-    .filter((item) =>
-      item.toLowerCase().includes(district.trim().toLowerCase()),
-    )
+    .filter((item) => item.toLowerCase().includes(districtQuery.toLowerCase()))
     .slice(0, 8);
+  const hasExactDistrict = districtSuggestions.some(
+    (item) => item.toLowerCase() === districtQuery.toLowerCase(),
+  );
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
-    const f = Object.fromEntries(
-      new FormData(e.currentTarget),
-    ) as Record<string, string>;
+    const f = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
 
+    const fullName = (f["full_name"] ?? "").trim();
+
+    if (!NAME_REGEX.test(fullName)) {
+      toast.error(t("auth.invalidName"));
+      return;
+    }
+
+    if (signup) {
+      if (!phoneNumber || !isValidPhoneNumber(phoneNumber)) {
+        toast.error(t("auth.invalidMobile"));
+        return;
+      }
+    }
     setBusy(true);
 
     try {
       const body = signup
         ? {
-            full_name: f.full_name.trim(),
-            mobile_number: f.mobile_number.trim(),
-            district: f.district.trim(),
-            password: f.password,
+            full_name: fullName,
+            mobile_number: phoneNumber!,
+            district: district.trim(),
+            password: f["password"] ?? "",
           }
         : {
-            full_name: f.full_name.trim(),
-            password: f.password,
+            full_name: fullName,
+            password: f["password"] ?? "",
           };
 
       const { access_token, user } = await post<Auth>(
@@ -145,14 +377,12 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
 
       actions.signIn({
         name: user.full_name || "",
-        mobileNumber: user.mobile_number || undefined,
-        district: user.district || undefined,
-        email: user.email || undefined,
+        ...(user.mobile_number ? { mobileNumber: user.mobile_number } : {}),
+        ...(user.district ? { district: user.district } : {}),
+        ...(user.email ? { email: user.email } : {}),
       });
 
-      toast.success(
-        t(signup ? "auth.successSignup" : "auth.successLogin"),
-      );
+      toast.success(t(signup ? "auth.successSignup" : "auth.successLogin"));
 
       void navigate({ to: "/dashboard" });
     } catch (err) {
@@ -194,7 +424,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
       <button
         type="button"
         onClick={toggleTheme}
-        aria-label="Toggle dark and light mode"
+        aria-label={t(darkMode ? "common.switchToLightMode" : "common.switchToDarkMode")}
         className="absolute right-5 top-5 z-30 flex items-center gap-2 rounded-full border border-white/40 bg-black/30 px-4 py-2 text-sm text-white shadow-lg backdrop-blur-md transition hover:bg-black/50"
       >
         {darkMode ? <Sun size={17} /> : <Moon size={17} />}
@@ -211,9 +441,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
           <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/25">
             <div className="h-full w-2/3 rounded-full bg-yellow-300" />
           </div>
-          <p className="mt-2 text-xs text-white/85">
-            {t("auth.yellowRustDescription")}
-          </p>
+          <p className="mt-2 text-xs text-white/85">{t("auth.yellowRustDescription")}</p>
         </div>
 
         <div className="absolute bottom-[18%] left-[2%] w-48 rounded-2xl border border-white/40 bg-[#182c12]/70 p-4 text-white shadow-xl backdrop-blur-md">
@@ -224,9 +452,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
           <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/25">
             <div className="h-full w-3/4 rounded-full bg-orange-300" />
           </div>
-          <p className="mt-2 text-xs text-white/85">
-            {t("auth.brownRustDescription")}
-          </p>
+          <p className="mt-2 text-xs text-white/85">{t("auth.brownRustDescription")}</p>
         </div>
 
         <div className="absolute right-[2%] top-[39%] w-48 rounded-2xl border border-white/40 bg-[#182c12]/70 p-4 text-white shadow-xl backdrop-blur-md">
@@ -237,9 +463,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
           <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/25">
             <div className="h-full w-3/4 rounded-full bg-lime-300" />
           </div>
-          <p className="mt-2 text-xs text-white/85">
-            {t("auth.septoriaDescription")}
-          </p>
+          <p className="mt-2 text-xs text-white/85">{t("auth.septoriaDescription")}</p>
         </div>
       </div>
 
@@ -266,11 +490,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
               >
                 {t("app.name")}
               </h1>
-              <p
-                className={`text-xs ${
-                  darkMode ? "text-white/75" : "text-gray-500"
-                }`}
-              >
+              <p className={`text-xs ${darkMode ? "text-white/75" : "text-gray-500"}`}>
                 {t("app.tagline")}
               </p>
             </div>
@@ -287,23 +507,15 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
             {signup ? t("auth.createAccount") : t("auth.welcome")}
           </h2>
 
-          <p
-            className={`mt-1.5 text-sm ${
-              darkMode ? "text-white/75" : "text-gray-600"
-            }`}
-          >
-            {signup
-              ? t("auth.createDescription")
-              : t("auth.loginDescription")}
+          <p className={`mt-1.5 text-sm ${darkMode ? "text-white/75" : "text-gray-600"}`}>
+            {signup ? t("auth.createDescription") : t("auth.loginDescription")}
           </p>
         </div>
 
         {/* Authentication form */}
-        <form onSubmit={submit} className="space-y-3">
+        <form onSubmit={submit} autoComplete="off" className="space-y-3">
           <div>
-            <label className="mb-1.5 block text-sm font-medium">
-              {t("auth.fullName")}
-            </label>
+            <label className="mb-1.5 block text-sm font-medium">{t("auth.fullName")}</label>
             <Input
               name="full_name"
               placeholder={t("auth.fullNamePlaceholder")}
@@ -317,25 +529,24 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
           {signup && (
             <>
               <div>
-                <label className="mb-1.5 block text-sm font-medium">
-                  {t("auth.mobileNumber")}
-                </label>
-                <Input
-                  name="mobile_number"
-                  type="tel"
+                <label className="mb-1.5 block text-sm font-medium">{t("auth.mobileNumber")}</label>
+                <PhoneInput
+                  international
+                  defaultCountry="IN"
+                  countryCallingCodeEditable={false}
+                  value={phoneNumber ?? ""}
+                  onChange={setPhoneNumber}
                   placeholder={t("auth.mobilePlaceholder")}
-                  inputMode="numeric"
-                  pattern="[0-9]{10}"
-                  maxLength={10}
-                  minLength={10}
-                  required
-                  className={inputClass}
+                  className="phone-input w-full"
+                  numberInputProps={{
+                    className: inputClass,
+                  }}
                 />
               </div>
 
               {/* Custom searchable district dropdown */}
               <div className="relative">
-                <label className="mb-1.5 block text-sm font-medium">
+                <label htmlFor="signup-district" className="mb-1.5 block text-sm font-medium">
                   {t("auth.district")}
                 </label>
 
@@ -348,10 +559,18 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
                   />
 
                   <Input
-                    name="district"
+                    id="signup-district"
+                    name="signup-district-custom"
+                    type="text"
                     value={district}
                     onChange={(e) => {
-                      setDistrict(e.target.value);
+                      const value = e.target.value;
+                      if (/^\+?[\d\s().-]{8,}$/.test(value.trim())) {
+                        setDistrict("");
+                        setDistrictOpen(true);
+                        return;
+                      }
+                      setDistrict(value);
                       setDistrictOpen(true);
                     }}
                     onFocus={() => setDistrictOpen(true)}
@@ -361,6 +580,8 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
                     minLength={2}
                     required
                     autoComplete="off"
+                    data-lpignore="true"
+                    data-1p-ignore="true"
                     className={`${inputClass} pl-10 pr-10`}
                   />
 
@@ -372,19 +593,15 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
                   />
                 </div>
 
-                {districtOpen && filteredDistricts.length > 0 && (
+                {districtOpen && (filteredDistricts.length > 0 || districtQuery.length > 0) && (
                   <div
                     className={`absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-xl border shadow-xl ${
-                      darkMode
-                        ? "border-white/15 bg-[#183b29]"
-                        : "border-[#dce8dc] bg-white"
+                      darkMode ? "border-white/15 bg-[#183b29]" : "border-[#dce8dc] bg-white"
                     }`}
                   >
                     <div
                       className={`flex items-center gap-2 border-b px-3 py-2 text-xs ${
-                        darkMode
-                          ? "border-white/10 text-white/60"
-                          : "border-gray-100 text-gray-500"
+                        darkMode ? "border-white/10 text-white/60" : "border-gray-100 text-gray-500"
                       }`}
                     >
                       <Search size={14} />
@@ -410,31 +627,32 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
                           {item}
                         </button>
                       ))}
+                      {districtQuery.length > 0 && !hasExactDistrict && (
+                        <button
+                          type="button"
+                          onMouseDown={(e) => e.preventDefault()}
+                          onClick={() => {
+                            setDistrict(districtQuery);
+                            setDistrictOpen(false);
+                          }}
+                          className={`w-full rounded-lg px-3 py-2.5 text-left text-sm transition ${
+                            darkMode
+                              ? "text-white hover:bg-white/10"
+                              : "text-[#263b2d] hover:bg-[#edf5e9] hover:text-[#075b32]"
+                          }`}
+                        >
+                          {t("auth.useTypedDistrict", { district: districtQuery })}
+                        </button>
+                      )}
                     </div>
                   </div>
                 )}
-
-                {districtOpen &&
-                  district.trim().length > 0 &&
-                  filteredDistricts.length === 0 && (
-                    <div
-                      className={`absolute left-0 right-0 top-full z-50 mt-2 rounded-xl border p-3 text-sm shadow-xl ${
-                        darkMode
-                          ? "border-white/15 bg-[#183b29] text-white/75"
-                          : "border-[#dce8dc] bg-white text-gray-500"
-                      }`}
-                    >
-                      {t("auth.noDistrict")}
-                    </div>
-                  )}
               </div>
             </>
           )}
 
           <div>
-            <label className="mb-1.5 block text-sm font-medium">
-              {t("auth.password")}
-            </label>
+            <label className="mb-1.5 block text-sm font-medium">{t("auth.password")}</label>
 
             <div className="relative">
               <Input
@@ -453,18 +671,12 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                aria-label={t(
-                  showPassword ? "auth.hidePassword" : "auth.showPassword",
-                )}
+                aria-label={t(showPassword ? "auth.hidePassword" : "auth.showPassword")}
                 className={`absolute right-3 top-1/2 -translate-y-1/2 ${
                   darkMode ? "text-white/85" : "text-gray-500"
                 }`}
               >
-                {showPassword ? (
-                  <EyeOff size={19} />
-                ) : (
-                  <Eye size={19} />
-                )}
+                {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
               </button>
             </div>
           </div>
@@ -473,25 +685,17 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
             type="submit"
             disabled={busy}
             className={`mt-2 h-11 w-full rounded-xl text-base font-semibold text-white shadow-md transition ${
-              darkMode
-                ? "bg-[#2F9E35] hover:bg-[#27852E]"
-                : "bg-[#075b32] hover:bg-[#064727]"
+              darkMode ? "bg-[#2F9E35] hover:bg-[#27852E]" : "bg-[#075b32] hover:bg-[#064727]"
             }`}
           >
-            {busy
-              ? t("auth.pleaseWait")
-              : signup
-                ? t("auth.createAccount")
-                : t("auth.login")}
+            {busy ? t("auth.pleaseWait") : signup ? t("auth.createAccount") : t("auth.login")}
           </Button>
         </form>
 
         {/* Login / signup navigation */}
         <div className="mt-4 text-center text-sm">
           <span className={darkMode ? "text-white/75" : "text-gray-600"}>
-            {signup
-              ? t("auth.alreadyAccount") + " "
-              : t("auth.noAccount") + " "}
+            {signup ? t("auth.alreadyAccount") + " " : t("auth.noAccount") + " "}
           </span>
 
           <Link
@@ -507,9 +711,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
         {/* Footer */}
         <div
           className={`mt-4 border-t pt-3 text-center text-xs ${
-            darkMode
-              ? "border-white/20 text-white/55"
-              : "border-gray-300 text-gray-500"
+            darkMode ? "border-white/20 text-white/55" : "border-gray-300 text-gray-500"
           }`}
         >
           {t("app.name")} · {t("app.footer")}

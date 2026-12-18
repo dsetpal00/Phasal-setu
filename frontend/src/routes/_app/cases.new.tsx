@@ -1,5 +1,3 @@
-
-
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import type { FormEvent } from "react";
 import { toast } from "sonner";
@@ -36,10 +34,7 @@ function NewCase() {
     const formData = new FormData(form);
 
     try {
-      const c = await post<Case>(
-        "/cases",
-        Object.fromEntries(formData)
-      );
+      const c = await post<Case>("/cases", Object.fromEntries(formData));
 
       void navigate({
         to: "/cases/$caseId/visit",
@@ -50,17 +45,14 @@ function NewCase() {
     }
   }
 
-  const features = [
-    "feature1",
-    "feature2",
-    "feature3",
-    "feature4",
-  ];
+  const features = ["feature1", "feature2", "feature3", "feature4"];
 
   return (
-    <div className={`relative isolate min-h-screen w-full overflow-hidden ${
-      isDark ? "bg-[#091a10]" : "bg-[#edf3e9]"
-    }`}>
+    <div
+      className={`relative isolate min-h-screen w-full overflow-hidden ${
+        isDark ? "bg-[#091a10]" : "bg-[#edf3e9]"
+      }`}
+    >
       <div
         className="absolute inset-0 -z-20 bg-cover bg-center"
         style={{
@@ -68,17 +60,20 @@ function NewCase() {
         }}
       />
 
-      <div className={`absolute inset-0 -z-10 backdrop-blur-[2px] ${
-        isDark ? "bg-[#07130b]/85" : "bg-[#edf3e9]/75"
-      }`} />
+      <div
+        className={`absolute inset-0 -z-10 backdrop-blur-[2px] ${
+          isDark ? "bg-[#07130b]/85" : "bg-[#edf3e9]/75"
+        }`}
+      />
 
       <main className="relative min-h-screen w-full px-5 pb-5 pt-6 sm:px-7 lg:px-8 lg:pt-7">
-
         {/* Breadcrumb and theme toggle */}
         <div className="mb-3 flex items-center justify-between gap-3">
-          <div className={`flex items-center gap-2 text-xs font-medium ${
-            isDark ? "text-[#b7d0bc]" : "text-[#244b32]"
-          }`}>
+          <div
+            className={`flex items-center gap-2 text-xs font-medium ${
+              isDark ? "text-[#b7d0bc]" : "text-[#244b32]"
+            }`}
+          >
             <Home size={16} />
             <span>{t("common.home")}</span>
             <ChevronRight size={14} />
@@ -88,8 +83,8 @@ function NewCase() {
           <button
             type="button"
             onClick={toggleTheme}
-            aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
-            title={`Switch to ${isDark ? "light" : "dark"} mode`}
+            aria-label={t(isDark ? "common.switchToLightMode" : "common.switchToDarkMode")}
+            title={t(isDark ? "common.switchToLightMode" : "common.switchToDarkMode")}
             className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border shadow-sm transition ${
               isDark
                 ? "border-[#45624b] bg-[#183523] text-[#f2d58b] hover:bg-[#254630]"
@@ -101,59 +96,53 @@ function NewCase() {
         </div>
 
         {/* Page heading */}
-        <div className={`mb-4 border-l-4 pl-4 ${
-          isDark ? "border-[#75b984]" : "border-[#43834b]"
-        }`}>
-          <h1 className={`text-2xl font-bold tracking-tight sm:text-3xl ${
-            isDark ? "text-[#e7f1e8]" : "text-[#153b25]"
-          }`}>
+        <div className={`mb-4 border-l-4 pl-4 ${isDark ? "border-[#75b984]" : "border-[#43834b]"}`}>
+          <h1
+            className={`text-2xl font-bold tracking-tight sm:text-3xl ${
+              isDark ? "text-[#e7f1e8]" : "text-[#153b25]"
+            }`}
+          >
             {t("newCase.pageTitle")}
           </h1>
-          <p className={`mt-1 text-xs sm:text-sm ${
-            isDark ? "text-[#b1c4b5]" : "text-[#526354]"
-          }`}>
+          <p className={`mt-1 text-xs sm:text-sm ${isDark ? "text-[#b1c4b5]" : "text-[#526354]"}`}>
             {t("newCase.pageSubtitle")}
           </p>
         </div>
 
         <div className="grid w-full grid-cols-1 items-stretch gap-4 xl:grid-cols-[1.25fr_0.9fr]">
-
           {/* Form card */}
-          <section className={`h-full min-w-0 rounded-2xl border p-4 shadow-lg sm:p-5 ${
-            isDark
-              ? "border-[#294a34] bg-[#10251a]/95"
-              : "border-white/80 bg-white/95"
-          }`}>
+          <section
+            className={`h-full min-w-0 rounded-2xl border p-4 shadow-lg sm:p-5 ${
+              isDark ? "border-[#294a34] bg-[#10251a]/95" : "border-white/80 bg-white/95"
+            }`}
+          >
             <div className="mb-3 flex items-center gap-3">
-              <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
-                isDark
-                  ? "bg-[#244c32] text-[#a6d8ad]"
-                  : "bg-[#eaf3e8] text-[#21643c]"
-              }`}>
+              <div
+                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
+                  isDark ? "bg-[#244c32] text-[#a6d8ad]" : "bg-[#eaf3e8] text-[#21643c]"
+                }`}
+              >
                 <Wheat size={22} />
               </div>
 
               <div>
-                <h2 className={`text-lg font-bold ${
-                  isDark ? "text-[#e2eee4]" : "text-[#183d29]"
-                }`}>
+                <h2 className={`text-lg font-bold ${isDark ? "text-[#e2eee4]" : "text-[#183d29]"}`}>
                   {t("newCase.fieldDetails")}
                 </h2>
-                <p className={`text-xs ${
-                  isDark ? "text-[#a4b9a9]" : "text-[#78847a]"
-                }`}>
+                <p className={`text-xs ${isDark ? "text-[#a4b9a9]" : "text-[#78847a]"}`}>
                   {t("newCase.fieldDetailsSubtitle")}
                 </p>
               </div>
             </div>
 
             <form onSubmit={submit} className="space-y-2.5">
-
               {/* Case title */}
               <div>
-                <label className={`mb-1 block text-xs font-semibold ${
-                  isDark ? "text-[#dce9df]" : "text-[#263b2d]"
-                }`}>
+                <label
+                  className={`mb-1 block text-xs font-semibold ${
+                    isDark ? "text-[#dce9df]" : "text-[#263b2d]"
+                  }`}
+                >
                   {t("newCase.caseTitle")} <span className="text-red-600">*</span>
                 </label>
                 <input
@@ -172,9 +161,11 @@ function NewCase() {
 
               {/* Location */}
               <div>
-                <label className={`mb-1 flex items-center gap-2 text-xs font-semibold ${
-                  isDark ? "text-[#dce9df]" : "text-[#263b2d]"
-                }`}>
+                <label
+                  className={`mb-1 flex items-center gap-2 text-xs font-semibold ${
+                    isDark ? "text-[#dce9df]" : "text-[#263b2d]"
+                  }`}
+                >
                   <MapPin size={14} className={isDark ? "text-[#91c99b]" : "text-[#43834b]"} />
                   {t("newCase.location")}
                 </label>
@@ -193,9 +184,11 @@ function NewCase() {
 
               {/* Wheat variety */}
               <div>
-                <label className={`mb-1 flex items-center gap-2 text-xs font-semibold ${
-                  isDark ? "text-[#dce9df]" : "text-[#263b2d]"
-                }`}>
+                <label
+                  className={`mb-1 flex items-center gap-2 text-xs font-semibold ${
+                    isDark ? "text-[#dce9df]" : "text-[#263b2d]"
+                  }`}
+                >
                   <Sprout size={14} className={isDark ? "text-[#91c99b]" : "text-[#43834b]"} />
                   {t("newCase.wheatVariety")}
                 </label>
@@ -221,9 +214,11 @@ function NewCase() {
 
               {/* Description */}
               <div>
-                <label className={`mb-1 block text-xs font-semibold ${
-                  isDark ? "text-[#dce9df]" : "text-[#263b2d]"
-                }`}>
+                <label
+                  className={`mb-1 block text-xs font-semibold ${
+                    isDark ? "text-[#dce9df]" : "text-[#263b2d]"
+                  }`}
+                >
                   {t("newCase.description")}
                 </label>
                 <textarea
@@ -264,11 +259,11 @@ function NewCase() {
           </section>
 
           {/* Information card */}
-          <section className={`h-full min-w-0 overflow-hidden rounded-2xl border shadow-lg ${
-            isDark
-              ? "border-[#294a34] bg-[#10251a]/95"
-              : "border-white/80 bg-[#f8faf4]/95"
-          }`}>
+          <section
+            className={`h-full min-w-0 overflow-hidden rounded-2xl border shadow-lg ${
+              isDark ? "border-[#294a34] bg-[#10251a]/95" : "border-white/80 bg-[#f8faf4]/95"
+            }`}
+          >
             <div
               className="h-36 bg-cover bg-center sm:h-40 xl:h-44"
               style={{
@@ -278,61 +273,65 @@ function NewCase() {
 
             <div className="p-4 sm:p-5">
               <div className="mb-3 flex items-center gap-3">
-                <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
-                  isDark
-                    ? "bg-[#244c32] text-[#a6d8ad]"
-                    : "bg-[#eaf3e8] text-[#397c43]"
-                }`}>
+                <div
+                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
+                    isDark ? "bg-[#244c32] text-[#a6d8ad]" : "bg-[#eaf3e8] text-[#397c43]"
+                  }`}
+                >
                   <Info size={20} />
                 </div>
-                <h2 className={`text-lg font-bold ${
-                  isDark ? "text-[#e2eee4]" : "text-[#173d26]"
-                }`}>
+                <h2 className={`text-lg font-bold ${isDark ? "text-[#e2eee4]" : "text-[#173d26]"}`}>
                   {t("newCase.whatIsCase")}
                 </h2>
               </div>
 
-              <p className={`text-xs leading-6 sm:text-sm ${
-                isDark ? "text-[#b8cbbc]" : "text-[#526354]"
-              }`}>
+              <p
+                className={`text-xs leading-6 sm:text-sm ${
+                  isDark ? "text-[#b8cbbc]" : "text-[#526354]"
+                }`}
+              >
                 {t("newCase.caseExplanation")}
               </p>
 
-              <div className={`my-3 border-t ${
-                isDark ? "border-[#36533d]" : "border-[#dce5d9]"
-              }`} />
+              <div
+                className={`my-3 border-t ${isDark ? "border-[#36533d]" : "border-[#dce5d9]"}`}
+              />
 
               <div className="space-y-2.5">
                 {features.map((feature) => (
                   <div key={feature} className="flex items-start gap-2.5">
                     <CheckCircle2
                       size={18}
-                      className={`mt-0.5 shrink-0 ${
-                        isDark ? "text-[#91c99b]" : "text-[#438b48]"
-                      }`}
+                      className={`mt-0.5 shrink-0 ${isDark ? "text-[#91c99b]" : "text-[#438b48]"}`}
                     />
-                    <p className={`text-xs leading-5 sm:text-sm ${
-                      isDark ? "text-[#c6d8c9]" : "text-[#34463a]"
-                    }`}>
+                    <p
+                      className={`text-xs leading-5 sm:text-sm ${
+                        isDark ? "text-[#c6d8c9]" : "text-[#34463a]"
+                      }`}
+                    >
                       {t(`newCase.${feature}`)}
                     </p>
                   </div>
                 ))}
               </div>
 
-              <div className={`mt-4 rounded-lg border p-3 ${
-                isDark
-                  ? "border-[#365b43] bg-[#193b27]"
-                  : "border-[#dce8d9] bg-[#edf5e9]"
-              }`}>
-                <p className={`text-xs font-semibold ${
-                  isDark ? "text-[#a9d6b0]" : "text-[#245b35]"
-                }`}>
+              <div
+                className={`mt-4 rounded-lg border p-3 ${
+                  isDark ? "border-[#365b43] bg-[#193b27]" : "border-[#dce8d9] bg-[#edf5e9]"
+                }`}
+              >
+                <p
+                  className={`text-xs font-semibold ${
+                    isDark ? "text-[#a9d6b0]" : "text-[#245b35]"
+                  }`}
+                >
                   {t("newCase.monitoringTitle")}
                 </p>
-                <p className={`mt-1 text-xs leading-5 ${
-                  isDark ? "text-[#bed0c1]" : "text-[#526354]"
-                }`}>
+                <p
+                  className={`mt-1 text-xs leading-5 ${
+                    isDark ? "text-[#bed0c1]" : "text-[#526354]"
+                  }`}
+                >
                   {t("newCase.monitoringDescription")}
                 </p>
               </div>

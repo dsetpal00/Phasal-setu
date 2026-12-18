@@ -1,16 +1,6 @@
-
-
-
 import { createFileRoute } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import {
-  CheckCircle2,
-  ExternalLink,
-  ShieldAlert,
-  BookOpen,
-  Leaf,
-  Activity,
-} from "lucide-react";
+import { CheckCircle2, ExternalLink, ShieldAlert, BookOpen, Leaf, Activity } from "lucide-react";
 
 import { PageHeader } from "@/components/app/page-header";
 import { LanguageSwitcher } from "@/components/app/language-switcher";
@@ -45,15 +35,11 @@ function Guide() {
   const isDark = theme === "dark";
 
   const colors = {
-    section: isDark
-      ? "border-[#294a34] bg-[#10251a]/95"
-      : "border-[#dce8dc] bg-white/95",
+    section: isDark ? "border-[#294a34] bg-[#10251a]/95" : "border-[#dce8dc] bg-white/95",
     heading: isDark ? "text-[#e2eee4]" : "text-[#173d26]",
     body: isDark ? "text-[#b8cbbc]" : "text-[#526354]",
     muted: isDark ? "text-[#a4b9a9]" : "text-[#68786b]",
-    subCard: isDark
-      ? "border-[#36533d] bg-[#193b27]"
-      : "border-[#e4ebe1] bg-[#f8faf6]",
+    subCard: isDark ? "border-[#36533d] bg-[#193b27]" : "border-[#e4ebe1] bg-[#f8faf6]",
     subHeading: isDark ? "text-[#cde2d0]" : "text-[#244b32]",
     border: isDark ? "border-[#36533d]" : "border-[#e5ece4]",
     accent: isDark ? "text-[#a6d8ad]" : "text-[#17643b]",
@@ -82,14 +68,10 @@ function Guide() {
 
       {/* Main content */}
       <main className="relative z-10 space-y-2 px-4 pb-5 pt-[4px] sm:px-5 sm:pb-5 sm:pt-1">
-
         {/* Page heading and language switcher */}
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0 flex-1">
-            <PageHeader
-              title={t("guide.title")}
-              description={t("guide.subtitle")}
-            />
+            <PageHeader title={t("guide.title")} description={t("guide.subtitle")} />
           </div>
 
           <div className="shrink-0">
@@ -105,9 +87,7 @@ function Guide() {
             <div className="flex items-center gap-3">
               <div
                 className={`flex size-10 shrink-0 items-center justify-center rounded-xl ${
-                  isDark
-                    ? "bg-[#244c32] text-[#a6d8ad]"
-                    : "bg-[#eaf3e8] text-[#075b35]"
+                  isDark ? "bg-[#244c32] text-[#a6d8ad]" : "bg-[#eaf3e8] text-[#075b35]"
                 }`}
               >
                 <BookOpen size={21} />
@@ -132,9 +112,7 @@ function Guide() {
               <Leaf size={17} className={colors.accent} />
 
               <span
-                className={`text-xs font-semibold ${
-                  isDark ? "text-[#a9d6b0]" : "text-[#245b35]"
-                }`}
+                className={`text-xs font-semibold ${isDark ? "text-[#a9d6b0]" : "text-[#245b35]"}`}
               >
                 {t("guide.wheatReference")}
               </span>
@@ -152,9 +130,7 @@ function Guide() {
         >
           <ShieldAlert className={`size-5 shrink-0 ${colors.accent}`} />
 
-          <p className="leading-5">
-            {t("guide.disclaimer")}
-          </p>
+          <p className="leading-5">{t("guide.disclaimer")}</p>
         </section>
 
         {/* Disease section heading */}
@@ -182,7 +158,7 @@ function Guide() {
         <div className="space-y-4">
           {DISEASE_ORDER.map((id, index) => {
             const d = DISEASES[id];
-            const diseaseKey = `diseases.${id}`;
+            const diseaseKey = `diseaseGuide.${id}`;
 
             const diseaseName = t(`${diseaseKey}.name`, {
               defaultValue: d.name,
@@ -204,13 +180,10 @@ function Guide() {
               <article
                 key={id}
                 className={`overflow-hidden rounded-2xl border shadow-sm transition duration-200 hover:shadow-md ${
-                  isDark
-                    ? "border-[#294a34] bg-[#10251a]/95"
-                    : "border-[#dce8dc] bg-white/95"
+                  isDark ? "border-[#294a34] bg-[#10251a]/95" : "border-[#dce8dc] bg-white/95"
                 }`}
               >
                 <div className="grid gap-0 lg:grid-cols-[240px_minmax(0,1fr)]">
-
                   {/* Disease image */}
                   <div
                     className={`relative min-h-[210px] overflow-hidden lg:min-h-[310px] ${
@@ -228,9 +201,7 @@ function Guide() {
 
                     <div
                       className={`absolute left-3 top-3 rounded-lg border px-3 py-1.5 shadow-sm ${
-                        isDark
-                          ? "border-[#49614d] bg-[#10251a]/95"
-                          : "border-white/70 bg-white/95"
+                        isDark ? "border-[#49614d] bg-[#10251a]/95" : "border-white/70 bg-white/95"
                       }`}
                     >
                       <span
@@ -247,7 +218,6 @@ function Guide() {
 
                   {/* Disease information */}
                   <div className="min-w-0 p-4 sm:p-5">
-
                     {/* Title and pathogen */}
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div className="min-w-0">
@@ -257,18 +227,18 @@ function Guide() {
                             style={{ backgroundColor: d.colorVar }}
                           />
 
-                          <h3 className={`text-xl font-bold ${colors.heading}`}>
-                            {diseaseName}
-                          </h3>
+                          <h3 className={`text-xl font-bold ${colors.heading}`}>{diseaseName}</h3>
                         </div>
 
-                        <p
-                          className={`mt-0.5 pl-5 text-xs italic ${
-                            isDark ? "text-[#a4b9a9]" : "text-[#78847a]"
-                          }`}
-                        >
-                          {pathogen}
-                        </p>
+                        {id !== "healthy" && (
+                          <p
+                            className={`mt-0.5 pl-5 text-xs italic ${
+                              isDark ? "text-[#a4b9a9]" : "text-[#78847a]"
+                            }`}
+                          >
+                            {t("guide.pathogen")}: {pathogen}
+                          </p>
+                        )}
                       </div>
 
                       <span
@@ -295,7 +265,6 @@ function Guide() {
 
                     {/* Symptoms and favourable conditions */}
                     <div className="mt-3 grid gap-3 sm:grid-cols-2">
-
                       {/* Symptoms */}
                       <div className={`rounded-xl border p-3 ${colors.subCard}`}>
                         <div className="mb-2 flex items-center gap-2">
@@ -359,9 +328,7 @@ function Guide() {
                           <div
                             key={`${id}-guidance-${i}`}
                             className={`flex items-start gap-2 rounded-lg border px-3 py-2 ${
-                              isDark
-                                ? "border-[#36533d] bg-[#193b27]"
-                                : "border-[#e5ece4] bg-white"
+                              isDark ? "border-[#36533d] bg-[#193b27]" : "border-[#e5ece4] bg-white"
                             }`}
                           >
                             <CheckCircle2
@@ -392,7 +359,7 @@ function Guide() {
                         {t("guide.sources")}:
                       </span>
 
-                      {d.sources.map((s) => (
+                      {d.sources.map((s, sourceIndex) => (
                         <a
                           key={s.url + s.label}
                           href={s.url}
@@ -404,7 +371,9 @@ function Guide() {
                               : "text-[#17643b] hover:text-[#064a2c]"
                           }`}
                         >
-                          {s.label}
+                          {t(`${diseaseKey}.sources.${sourceIndex}`, {
+                            defaultValue: s.label,
+                          })}
                           <ExternalLink size={11} />
                         </a>
                       ))}
@@ -421,18 +390,14 @@ function Guide() {
           <div className="flex items-start gap-3">
             <div
               className={`flex size-9 shrink-0 items-center justify-center rounded-lg ${
-                isDark
-                  ? "bg-[#244c32] text-[#a6d8ad]"
-                  : "bg-[#eaf3e8] text-[#17643b]"
+                isDark ? "bg-[#244c32] text-[#a6d8ad]" : "bg-[#eaf3e8] text-[#17643b]"
               }`}
             >
               <ShieldAlert size={19} />
             </div>
 
             <div>
-              <h3 className={`text-sm font-bold ${colors.heading}`}>
-                {t("guide.needHelp")}
-              </h3>
+              <h3 className={`text-sm font-bold ${colors.heading}`}>{t("guide.needHelp")}</h3>
 
               <p className={`mt-1 text-xs leading-5 sm:text-sm ${colors.muted}`}>
                 {t("guide.helpDescription")}

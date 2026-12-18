@@ -1,4 +1,3 @@
-
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQueries, useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
@@ -11,19 +10,13 @@ import {
   TrendingUp,
   Wheat,
 } from "lucide-react";
-import {
-  Cell,
-  Pie,
-  PieChart,
-  ResponsiveContainer,
-  Tooltip,
-} from "recharts";
+import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/app/page-header";
 import { useTheme } from "@/components/app/theme-provider";
 import { api, day, label, type Case, type Visit } from "@/lib/api";
-import { DISEASES, DISEASE_ORDER } from "@/lib/diseases";
+import { DISEASES, DISEASE_ORDER, diseaseTranslationKey } from "@/lib/diseases";
 
 export const Route = createFileRoute("/_app/dashboard")({
   head: () => ({
@@ -31,8 +24,7 @@ export const Route = createFileRoute("/_app/dashboard")({
       { title: "Dashboard — PhasalSetu" },
       {
         name: "description",
-        content:
-          "Overview of your wheat monitoring cases and disease assessments.",
+        content: "Overview of your wheat monitoring cases and disease assessments.",
       },
     ],
   }),
@@ -61,8 +53,7 @@ function Dashboard() {
   // Fetch actual cases from backend
   const casesQuery = useQuery({
     queryKey: ["cases"],
-    queryFn: () =>
-      api<{ items: Case[]; total: number }>("/cases?page_size=100"),
+    queryFn: () => api<{ items: Case[]; total: number }>("/cases?page_size=100"),
   });
 
   const cases = casesQuery.data?.items ?? [];
@@ -71,8 +62,7 @@ function Dashboard() {
   const historyQueries = useQueries({
     queries: cases.map((c) => ({
       queryKey: ["history", c.id],
-      queryFn: () =>
-        api<CaseHistory>(`/cases/${c.id}/history`),
+      queryFn: () => api<CaseHistory>(`/cases/${c.id}/history`),
       enabled: Boolean(c.id),
     })),
   });
@@ -89,7 +79,7 @@ function Dashboard() {
       caseId: history.case.id,
       caseTitle: history.case.title,
       visit,
-    }))
+    })),
   );
 
   // Latest visit for each case
@@ -97,9 +87,7 @@ function Dashboard() {
     const history = histories.find((h) => h.case.id === c.id);
 
     const sortedVisits = [...(history?.visits ?? [])].sort(
-      (a, b) =>
-        new Date(b.observed_at).getTime() -
-        new Date(a.observed_at).getTime()
+      (a, b) => new Date(b.observed_at).getTime() - new Date(a.observed_at).getTime(),
     );
 
     return {
@@ -109,9 +97,7 @@ function Dashboard() {
   });
 
   // Completed assessments only
-  const completedVisits = visits.filter(
-    ({ visit }) => Boolean(visit.assessment?.assessed_class)
-  );
+  const completedVisits = visits.filter(({ visit }) => Boolean(visit.assessment?.assessed_class));
 
   const attentionCount = latestForCase.filter(({ latest }) => {
     const disease = latest?.assessment?.assessed_class?.toLowerCase();
@@ -119,14 +105,11 @@ function Dashboard() {
   }).length;
 
   const healthyCount = completedVisits.filter(
-    ({ visit }) =>
-      visit.assessment?.assessed_class?.toLowerCase() === "healthy"
+    ({ visit }) => visit.assessment?.assessed_class?.toLowerCase() === "healthy",
   ).length;
 
   const overallHealth =
-    completedVisits.length > 0
-      ? Math.round((healthyCount / completedVisits.length) * 100)
-      : null;
+    completedVisits.length > 0 ? Math.round((healthyCount / completedVisits.length) * 100) : null;
 
   // Disease distribution from actual backend assessments
   const diseaseDistribution = DISEASE_ORDER.map((id) => ({
@@ -135,30 +118,22 @@ function Dashboard() {
       defaultValue: DISEASES[id].name,
     }),
     value: completedVisits.filter(
-      ({ visit }) =>
-        visit.assessment?.assessed_class?.toLowerCase() === id
+      ({ visit }) => visit.assessment?.assessed_class?.toLowerCase() === id,
     ).length,
     fill: DISEASES[id].colorVar,
   }));
 
   const recentCases = [...cases]
-    .sort(
-      (a, b) =>
-        new Date(b.created_at).getTime() -
-        new Date(a.created_at).getTime()
-    )
+    .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())
     .slice(0, 4);
 
   const recentActivity = [...visits]
     .sort(
-      (a, b) =>
-        new Date(b.visit.observed_at).getTime() -
-        new Date(a.visit.observed_at).getTime()
+      (a, b) => new Date(b.visit.observed_at).getTime() - new Date(a.visit.observed_at).getTime(),
     )
     .slice(0, 5);
 
-  const farmerName =
-    profileQuery.data?.full_name?.trim() || t("dashboard.farmer");
+  const farmerName = profileQuery.data?.full_name?.trim() || t("dashboard.farmer");
 
   const stats = [
     {
@@ -181,11 +156,7 @@ function Dashboard() {
     },
     {
       label: t("dashboard.overallHealth"),
-      value: loadingHistory
-        ? "…"
-        : overallHealth === null
-          ? "—"
-          : `${overallHealth}%`,
+      value: loadingHistory ? "…" : overallHealth === null ? "—" : `${overallHealth}%`,
       Icon: TrendingUp,
       tone: "purple",
     },
@@ -211,9 +182,7 @@ function Dashboard() {
       {/* Theme-aware background overlay */}
       <div
         className={`pointer-events-none absolute inset-0 -z-10 backdrop-blur-[1px] transition-colors duration-300 ${
-          theme === "dark"
-            ? "bg-[#07130b]/75"
-            : "bg-[#f1f7ef]/85"
+          theme === "dark" ? "bg-[#07130b]/75" : "bg-[#f1f7ef]/85"
         }`}
       />
 
@@ -267,12 +236,8 @@ function Dashboard() {
                     </span>
 
                     <div className="min-w-0">
-                      <p className="text-3xl font-bold tracking-tight text-[#173d26]">
-                        {value}
-                      </p>
-                      <p className="mt-1 text-sm text-muted-foreground">
-                        {title}
-                      </p>
+                      <p className="text-3xl font-bold tracking-tight text-[#173d26]">{value}</p>
+                      <p className="mt-1 text-sm text-muted-foreground">{title}</p>
                     </div>
                   </div>
                 ))}
@@ -303,27 +268,20 @@ function Dashboard() {
                   {cases.length === 0 ? (
                     <div className="flex flex-1 flex-col items-center justify-center py-8 text-center">
                       <FolderOpen className="mb-3 size-9 text-[#398052]" />
-                      <p className="font-semibold text-[#173d26]">
-                        {t("dashboard.noCases")}
-                      </p>
+                      <p className="font-semibold text-[#173d26]">{t("dashboard.noCases")}</p>
                       <p className="mt-1 text-sm text-muted-foreground">
                         {t("dashboard.createFirstCase")}
                       </p>
                       <Button asChild className="mt-4">
-                        <Link to="/cases/new">
-                          {t("dashboard.createNewCase")}
-                        </Link>
+                        <Link to="/cases/new">{t("dashboard.createNewCase")}</Link>
                       </Button>
                     </div>
                   ) : (
                     <ul className="divide-y divide-[#e5ece4]">
                       {recentCases.map((c) => {
-                        const latest = latestForCase.find(
-                          (item) => item.case.id === c.id
-                        )?.latest;
+                        const latest = latestForCase.find((item) => item.case.id === c.id)?.latest;
 
-                        const disease =
-                          latest?.assessment?.assessed_class;
+                        const disease = latest?.assessment?.assessed_class;
 
                         return (
                           <li key={c.id}>
@@ -333,13 +291,10 @@ function Dashboard() {
                               className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-lg py-3 transition hover:bg-[#f2f7f0]"
                             >
                               <div className="min-w-0">
-                                <p className="truncate font-semibold text-[#173d26]">
-                                  {c.title}
-                                </p>
+                                <p className="truncate font-semibold text-[#173d26]">{c.title}</p>
                                 <p className="mt-1 truncate text-xs text-muted-foreground">
                                   {c.case_code} ·{" "}
-                                  {c.location_label ||
-                                    t("dashboard.locationNotSpecified")}
+                                  {c.location_label || t("dashboard.locationNotSpecified")}
                                 </p>
                                 <p className="mt-1 text-xs text-muted-foreground">
                                   {latest
@@ -363,7 +318,7 @@ function Dashboard() {
 
                                 {disease ? (
                                   <span className="rounded-full border border-[#dce8dc] bg-white px-3 py-1 text-xs font-medium text-[#244b32]">
-                                    {t(`diseases.${disease.toLowerCase()}`, {
+                                    {t(`diseases.${diseaseTranslationKey(disease)}`, {
                                       defaultValue: label(disease),
                                     })}
                                   </span>
@@ -399,9 +354,7 @@ function Dashboard() {
                   ) : completedVisits.length === 0 ? (
                     <div className="flex flex-1 flex-col items-center justify-center py-8 text-center">
                       <Wheat className="mb-3 size-9 text-[#398052]" />
-                      <p className="font-medium text-[#173d26]">
-                        {t("dashboard.noAssessments")}
-                      </p>
+                      <p className="font-medium text-[#173d26]">{t("dashboard.noAssessments")}</p>
                       <p className="mt-1 text-xs text-muted-foreground">
                         {t("dashboard.distributionEmpty")}
                       </p>
@@ -412,9 +365,7 @@ function Dashboard() {
                         <ResponsiveContainer width="100%" height="100%">
                           <PieChart>
                             <Pie
-                              data={diseaseDistribution.filter(
-                                (d) => d.value > 0
-                              )}
+                              data={diseaseDistribution.filter((d) => d.value > 0)}
                               dataKey="value"
                               nameKey="name"
                               cx="50%"
@@ -446,20 +397,13 @@ function Dashboard() {
 
                       <ul className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
                         {diseaseDistribution.map((d) => (
-                          <li
-                            key={d.id}
-                            className="flex min-w-0 items-center gap-2 text-sm"
-                          >
+                          <li key={d.id} className="flex min-w-0 items-center gap-2 text-sm">
                             <span
                               className="size-3 shrink-0 rounded-full"
                               style={{ backgroundColor: d.fill }}
                             />
-                            <span className="truncate text-muted-foreground">
-                              {d.name}
-                            </span>
-                            <span className="ml-auto font-semibold text-[#173d26]">
-                              {d.value}
-                            </span>
+                            <span className="truncate text-muted-foreground">{d.name}</span>
+                            <span className="ml-auto font-semibold text-[#173d26]">{d.value}</span>
                           </li>
                         ))}
                       </ul>
@@ -485,52 +429,46 @@ function Dashboard() {
                     {t("dashboard.loadingActivity")}
                   </p>
                 ) : recentActivity.length === 0 ? (
-                  <p className="py-4 text-sm text-muted-foreground">
-                    {t("dashboard.noActivity")}
-                  </p>
+                  <p className="py-4 text-sm text-muted-foreground">{t("dashboard.noActivity")}</p>
                 ) : (
                   <ul className="divide-y divide-[#e5ece4]">
-                    {recentActivity.map(
-                      ({ caseId, caseTitle, visit }) => (
-                        <li
-                          key={`${caseId}-${visit.id}`}
-                          className="flex min-w-0 items-center gap-3 py-3"
+                    {recentActivity.map(({ caseId, caseTitle, visit }) => (
+                      <li
+                        key={`${caseId}-${visit.id}`}
+                        className="flex min-w-0 items-center gap-3 py-3"
+                      >
+                        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#e8f4e9] text-[#17643b]">
+                          <CalendarCheck className="size-4" />
+                        </span>
+
+                        <Link
+                          to="/cases/$caseId"
+                          params={{ caseId }}
+                          className="min-w-0 flex-1 text-sm text-[#244b32] hover:underline"
                         >
-                          <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#e8f4e9] text-[#17643b]">
-                            <CalendarCheck className="size-4" />
+                          <span className="block truncate">
+                            {t("dashboard.visitRecorded", {
+                              number: visit.visit_number,
+                              caseTitle,
+                            })}
                           </span>
-
-                          <Link
-                            to="/cases/$caseId"
-                            params={{ caseId }}
-                            className="min-w-0 flex-1 text-sm text-[#244b32] hover:underline"
-                          >
-                            <span className="block truncate">
-                              {t("dashboard.visitRecorded", {
-                                number: visit.visit_number,
-                                caseTitle,
-                              })}
-                            </span>
-                            <span className="mt-1 block text-xs text-muted-foreground">
-                              {visit.assessment?.assessed_class
-                                ? t(
-                                    `diseases.${visit.assessment.assessed_class.toLowerCase()}`,
-                                    {
-                                      defaultValue: label(
-                                        visit.assessment.assessed_class
-                                      ),
-                                    }
-                                  )
-                                : t("dashboard.awaitingAnalysis")}
-                            </span>
-                          </Link>
-
-                          <span className="shrink-0 text-xs text-muted-foreground">
-                            {day(visit.observed_at)}
+                          <span className="mt-1 block text-xs text-muted-foreground">
+                            {visit.assessment?.assessed_class
+                              ? t(
+                                  `diseases.${diseaseTranslationKey(visit.assessment.assessed_class)}`,
+                                  {
+                                    defaultValue: label(visit.assessment.assessed_class),
+                                  },
+                                )
+                              : t("dashboard.awaitingAnalysis")}
                           </span>
-                        </li>
-                      )
-                    )}
+                        </Link>
+
+                        <span className="shrink-0 text-xs text-muted-foreground">
+                          {day(visit.observed_at)}
+                        </span>
+                      </li>
+                    ))}
                   </ul>
                 )}
               </div>

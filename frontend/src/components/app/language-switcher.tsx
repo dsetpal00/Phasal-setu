@@ -1,20 +1,20 @@
-
 import { useTranslation } from "react-i18next";
 
 export function LanguageSwitcher() {
-  const { i18n } = useTranslation();
+  const { i18n, t } = useTranslation();
 
   const language = i18n.resolvedLanguage === "hi" ? "hi" : "en";
 
   const changeLanguage = async (newLanguage: "en" | "hi") => {
     await i18n.changeLanguage(newLanguage);
     localStorage.setItem("phasalsetu-language", newLanguage);
+    document.documentElement.lang = newLanguage;
   };
 
   return (
     <div
       className="inline-flex items-center gap-1 rounded-lg border border-border bg-background p-1"
-      aria-label="Select language"
+      aria-label={t("settings.applicationLanguage")}
     >
       <button
         type="button"

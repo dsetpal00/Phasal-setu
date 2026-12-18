@@ -1,4 +1,3 @@
-
 {
   "app": {
     "name": "PhasalSetu",
@@ -36,7 +35,10 @@
     "septoria": "Septoria",
     "septoriaDescription": "Tan lesions with dark specks",
     "successSignup": "Account created successfully!",
-    "successLogin": "Welcome back!"
+    "successLogin": "Welcome back!",
+    "invalidName": "Please enter a valid name. Only letters, spaces, hyphens, apostrophes and dots are allowed.",
+    "invalidMobile": "Please enter a valid mobile number.",
+    "useTypedDistrict": "Use {{district}} as district"
   },
   "navigation": {
     "dashboard": "Dashboard",
@@ -67,7 +69,9 @@
     "remove": "Remove",
     "saving": "Saving...",
     "switchToLightMode": "Switch to light mode",
-    "switchToDarkMode": "Switch to dark mode"
+    "switchToDarkMode": "Switch to dark mode",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
   },
   "landing": {
     "nav": {
@@ -333,7 +337,15 @@
     "noVisits": "No visits yet.",
     "visit": "Visit",
     "awaitingAnalysis": "Awaiting analysis",
-    "noComparison": "No comparison"
+    "noComparison": "No comparison",
+    "loadError": "Unable to load case details.",
+    "retry": "Retry",
+    "archivedSuccess": "Case archived successfully.",
+    "visitHistory": "Visit History",
+    "visits": "Visits",
+    "updatingHistory": "Updating visit history...",
+    "images": "Images",
+    "compareVisits": "Compare visits"
   },
   "visitDetail": {
     "loading": "Loading…",
@@ -343,7 +355,77 @@
     "notDiseaseSeverity": "not disease severity",
     "sinceLastVisit": "Since last visit",
     "analysing": "Analysing…",
-    "analyseVisit": "Analyse visit"
+    "analyseVisit": "Analyse visit",
+    "visitDetails": "Visit Details",
+    "monitorWheat": "Monitor wheat leaf conditions through separate inspections recorded during this field visit.",
+    "assessmentCompleted": "Assessment Completed",
+    "analysisPending": "Analysis Pending",
+    "visitDate": "Visit Date",
+    "totalPhotographs": "Total Photographs",
+    "images": "Images",
+    "visitNumber": "Visit Number",
+    "fieldVisitNotes": "Field Visit Notes",
+    "visitInspections": "Visit Inspections",
+    "recordMonitor": "Record and monitor wheat leaf photographs across inspection dates.",
+    "cancel": "Cancel",
+    "addInspection": "Add Inspection",
+    "createNewInspection": "Create New Inspection",
+    "inspectionDate": "Inspection Date",
+    "notesOptional": "Notes (Optional)",
+    "enterObservations": "Enter inspection observations",
+    "selectDate": "Please select an inspection date.",
+    "creating": "Creating...",
+    "createInspection": "Create Inspection",
+    "loadingInspections": "Loading inspections...",
+    "unableInspections": "Unable to load inspections",
+    "noInspectionsYet": "No inspections yet",
+    "createFirstInspection": "Create your first inspection to start recording photographs.",
+    "diseaseAnalysis": "Disease Analysis",
+    "runMLAnalysis": "Run machine learning analysis on this visit's uploaded inspection photographs. Uploading images does not automatically start analysis.",
+    "analyzing": "Analyzing...",
+    "alreadyAnalyzed": "Already Analyzed",
+    "analyzeVisit": "Analyze Visit",
+    "uploadBeforeAnalysis": "Upload inspection photographs before running analysis.",
+    "alreadyAnalyzedNote": "This visit has already been analyzed.",
+    "analysisFailed": "Analysis failed:",
+    "analysisSuccess": "Analysis request completed successfully.",
+    "diseaseAssessment": "Disease Assessment",
+    "detectedDisease": "Detected Disease",
+    "modelConfidence": "Model Confidence",
+    "evidenceNotes": "Evidence Notes",
+    "diseaseAnalysisPending": "Disease Analysis Pending",
+    "classificationPending": "Disease classification and assessment will appear here after successful analysis.",
+    "diseaseManagement": "Disease Management Guidance",
+    "managementGuidance": "Management Guidance",
+    "limitations": "Limitations:",
+    "visitHistory": "Visit History",
+    "noVisitHistory": "No visit history is available.",
+    "currentVisit": "Current Visit",
+    "photographs": "photographs",
+    "viewVisit": "View Visit",
+    "previousVisit": "Previous Visit",
+    "nextVisit": "Next Visit",
+    "backToCase2": "Back to Case",
+    "unableToLoad": "Unable to load visit",
+    "notFound": "The requested visit could not be found.",
+    "inspection": "Inspection",
+    "noPhotographsYet": "No photographs yet",
+    "uploadPhotographs": "Upload wheat leaf photographs for this inspection.",
+    "uploading": "Uploading...",
+    "uploadImages": "Upload Images",
+    "jpegPngOnly": "JPEG and PNG only. You can add {{remaining}} more image(s).",
+    "maxImagesReached": "Maximum of 4 images reached for this inspection.",
+    "uploadingWait": "Uploading images. Please wait...",
+    "uploadSuccess": "Images uploaded successfully.",
+    "onlyJpegPng": "Only JPEG and PNG images are supported.",
+    "tooManyFiles": "You can upload only {{remaining}} more image(s) to this inspection.",
+    "areYouSure": "Are you sure you want to analyze this visit?",
+    "wheatLeafImage": "Wheat Leaf Image",
+    "leafImageNumber": "Leaf Image {{number}}",
+    "loadingVisitHistory": "Loading visit history...",
+    "visitHistoryError": "Unable to load visit history",
+    "loadingAdvisory": "Loading management guidance...",
+    "advisoryError": "Unable to load management guidance"
   },
   "newVisit": {
     "loading": "Loading…",
@@ -361,7 +443,15 @@
     "notes": "Notes",
     "notesPlaceholder": "Notes (optional)",
     "analysing": "Analysing…",
-    "runAssessment": "Run assessment"
+    "runAssessment": "Run assessment",
+    "dateRequired": "Please select a visit date.",
+    "missingVisitId": "The server did not return a visit ID.",
+    "saveVisitError": "Could not save visit: {{message}}",
+    "saveSuccess": "Visit and images saved successfully.",
+    "uploadError": "Visit was created, but its inspection or photo upload failed: {{message}}",
+    "retryUpload": "The visit was saved. Open it to add the inspection photos.",
+    "savingVisit": "Saving visit...",
+    "saveVisit": "Save Visit"
   },
   "imageUploader": {
     "invalidType": "{{name}}: only JPG, PNG or WEBP images are allowed",
@@ -417,7 +507,13 @@
     "diseaseChanged": "Disease category changed from {{previous}} to {{latest}}.",
     "previousVisit": "Previous visit",
     "latestVisit": "Latest visit",
-    "leafImage": "Leaf image {{number}}"
+    "leafImage": "Leaf image {{number}}",
+    "loading": "Loading visit comparison...",
+    "loadError": "Unable to load visits for comparison.",
+    "retry": "Retry",
+    "categoryConsistency": "Visit classification comparison: {{status}}.",
+    "noAssessment": "No assessment",
+    "noImages": "No photographs were recorded for this visit."
   },
   "guide": {
     "title": "Wheat Disease Guide",
@@ -437,7 +533,8 @@
     "managementPractices": "Management practices",
     "sources": "Sources",
     "needHelp": "Need help with a field observation?",
-    "helpDescription": "Contact your local Krishi Vigyan Kendra or agriculture officer for region-specific guidance."
+    "helpDescription": "Contact your local Krishi Vigyan Kendra or agriculture officer for region-specific guidance.",
+    "pathogen": "Pathogen"
   },
   "diseaseGuide": {
     "healthy": {
@@ -454,7 +551,8 @@
         "Continue regular field scouting every 7–10 days.",
         "Maintain balanced fertilisation and avoid excess nitrogen.",
         "Keep field borders free of volunteer wheat and grassy weeds."
-      ]
+      ],
+      "sources": ["ICAR – Indian Institute of Wheat & Barley Research"]
     },
     "yellow_rust": {
       "name": "Yellow Rust",
@@ -471,7 +569,8 @@
         "Grow rust-resistant varieties recommended for your region.",
         "Contact your local Krishi Vigyan Kendra or agriculture officer for approved control options.",
         "Avoid excessive nitrogen, which encourages susceptible growth."
-      ]
+      ],
+      "sources": ["ICAR-IIWBR Wheat disease advisories", "CIMMYT – Wheat rusts"]
     },
     "brown_rust": {
       "name": "Brown Rust",
@@ -488,7 +587,8 @@
         "Remove volunteer wheat plants that carry the disease between seasons.",
         "Monitor the flag leaf closely; it matters most for yield.",
         "Consult local agriculture experts before applying any treatment."
-      ]
+      ],
+      "sources": ["ICAR-IIWBR Wheat disease advisories", "FAO – Wheat rust information"]
     },
     "septoria": {
       "name": "Septoria",
@@ -505,7 +605,8 @@
         "Avoid very early sowing in areas with frequent Septoria.",
         "Watch upper leaves after rainy spells.",
         "Seek advice from local extension services on approved management."
-      ]
+      ],
+      "sources": ["AHDB – Septoria tritici", "CIMMYT – Wheat diseases"]
     }
   }
 }
