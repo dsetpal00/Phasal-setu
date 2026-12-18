@@ -1,3 +1,4 @@
+
 """Import models so metadata and relationship configuration stay complete."""
 
 from app.db.models.advisory import Advisory
@@ -5,6 +6,7 @@ from app.db.models.evaluation import EvaluationRun
 from app.db.models.monitoring import (
     DiseaseCase,
     ImagePrediction,
+    Inspection,
     LeafImage,
     MlModel,
     TemporalComparison,
@@ -18,6 +20,7 @@ __all__ = [
     "DiseaseCase",
     "EvaluationRun",
     "ImagePrediction",
+    "Inspection",
     "LeafImage",
     "MlModel",
     "RevokedToken",

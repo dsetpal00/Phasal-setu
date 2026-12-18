@@ -1,6 +1,15 @@
-export type DiseaseId = "healthy" | "yellow_rust" | "brown_rust" | "septoria";
 
-export type TrendStatus = "Baseline" | "Stable" | "Changed" | "Progressing";
+export type DiseaseId =
+  | "healthy"
+  | "yellow_rust"
+  | "brown_rust"
+  | "septoria";
+
+export type TrendStatus =
+  | "Baseline"
+  | "Stable"
+  | "Changed"
+  | "Progressing";
 
 export interface Prediction {
   disease: DiseaseId;
@@ -31,6 +40,8 @@ export interface MonitoringCase {
 
 export interface Farmer {
   name: string;
-  email: string;
+  mobileNumber?: string;
+  district?: string;
+  email?: string;
   village?: string;
 }

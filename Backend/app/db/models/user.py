@@ -1,3 +1,4 @@
+
 """User accounts and revoked access tokens."""
 
 from datetime import datetime
@@ -17,9 +18,25 @@ class User(Base, TimestampMixin):
     __tablename__ = "users"
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
-    email: Mapped[str] = mapped_column(String(255), unique=True, index=True)
-    username: Mapped[str] = mapped_column(String(50), unique=True, index=True)
+
+    # Retained for compatibility with existing accounts
+    email: Mapped[str | None] = mapped_column(
+        String(255), unique=True, index=True, nullable=True
+    )
+    username: Mapped[str | None] = mapped_column(
+        String(50), unique=True, index=True, nullable=True
+    )
+
     full_name: Mapped[str | None] = mapped_column(String(120), nullable=True)
+
+    # New farmer registration fields
+    mobile_number: Mapped[str | None] = mapped_column(
+        String(15), unique=True, index=True, nullable=True
+    )
+    district: Mapped[str | None] = mapped_column(
+        String(100), nullable=True
+    )
+
     hashed_password: Mapped[str] = mapped_column(String(255))
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
 
@@ -34,7 +51,9 @@ class RevokedToken(Base):
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
     jti: Mapped[str] = mapped_column(String(36), unique=True, index=True)
-    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    user_id: Mapped[str] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), index=True
+    )
     expires_at: Mapped[datetime] = mapped_column(UtcDateTime)
     revoked_at: Mapped[datetime] = mapped_column(UtcDateTime, default=utcnow)
 

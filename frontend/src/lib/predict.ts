@@ -16,7 +16,7 @@ export async function predictDisease(files: { name: string; size: number }[]): P
   return { disease, confidence, source: "demo" };
 }
 
-export const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
+export const ALLOWED_TYPES = ["image/jpeg", "image/png"];
 export const MAX_IMAGES = 4;
 
 /** Downscale an image file to a compact JPEG data URL for local storage. */

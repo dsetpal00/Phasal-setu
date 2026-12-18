@@ -1,10 +1,11 @@
-"""Case, visit, image, assessment, and comparison schemas.
 
-`confidence` and `aggregated_class_probability` are classification probabilities.
+"""Case, visit, inspection, image, assessment, and comparison schemas.
+
+confidence and aggregated_class_probability are classification probabilities.
 They are not disease severity and they are not progression scores.
 """
 
-from datetime import datetime
+from datetime import date, datetime
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -44,11 +45,18 @@ class VisitCreate(BaseModel):
     notes: str | None = Field(default=None, max_length=2000)
 
 
+class InspectionCreate(BaseModel):
+    inspection_date: date
+    notes: str | None = Field(default=None, max_length=2000)
+
+
 class PredictionResponse(BaseModel):
     id: str
     image_id: str
     predicted_class: str | None
-    confidence: float | None = Field(description="Probability of the predicted class. Not a severity score.")
+    confidence: float | None = Field(
+        description="Probability of the predicted class. Not a severity score."
+    )
     probabilities: dict[str, float] | None
     status: str
     error_message: str | None
@@ -60,6 +68,7 @@ class PredictionResponse(BaseModel):
 class ImageResponse(BaseModel):
     id: str
     visit_id: str
+    inspection_id: str
     original_filename: str
     content_type: str
     image_format: str
@@ -79,6 +88,17 @@ class RejectedUpload(BaseModel):
 class UploadResponse(BaseModel):
     accepted: list[ImageResponse]
     rejected: list[RejectedUpload]
+
+
+class InspectionResponse(BaseModel):
+    id: str
+    visit_id: str
+    inspection_date: date
+    notes: str | None
+    created_at: datetime
+    updated_at: datetime
+    image_count: int = 0
+    images: list[ImageResponse] = Field(default_factory=list)
 
 
 class AssessmentResponse(BaseModel):
@@ -110,7 +130,9 @@ class ComparisonResponse(BaseModel):
     to_visit_id: str
     previous_visit_number: int | None
     current_visit_number: int | None
-    prediction_consistency: str = Field(description="stable, changed, or insufficient_evidence. Not progression.")
+    prediction_consistency: str = Field(
+        description="stable, changed, or insufficient_evidence. Not progression."
+    )
     probability_similarity: float | None = Field(
         description="Cosine similarity of aggregated probability vectors. Not severity."
     )
@@ -135,6 +157,7 @@ class VisitResponse(BaseModel):
     image_count: int = 0
     assessment: AssessmentResponse | None = None
     comparison: ComparisonResponse | None = None
+    inspections: list[InspectionResponse] = Field(default_factory=list)
     images: list[ImageResponse] | None = None
 
 

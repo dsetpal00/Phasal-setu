@@ -1,0 +1,511 @@
+
+{
+  "app": {
+    "name": "PhasalSetu",
+    "tagline": "AI-Powered Wheat Disease Identification",
+    "footer": "Smart Wheat Crop Health Monitoring"
+  },
+  "auth": {
+    "welcome": "Welcome",
+    "createAccount": "Create Account",
+    "login": "Log In",
+    "signup": "Sign Up",
+    "fullName": "Full Name",
+    "fullNamePlaceholder": "Enter your full name",
+    "mobileNumber": "Mobile Number",
+    "mobilePlaceholder": "Enter 10-digit mobile number",
+    "district": "District",
+    "districtPlaceholder": "Search or enter your district",
+    "password": "Password",
+    "passwordPlaceholder": "Enter your password",
+    "createDescription": "Join PhasalSetu and monitor your wheat crop health.",
+    "loginDescription": "Sign in to continue PhasalSetu.",
+    "alreadyAccount": "Already have an account?",
+    "noAccount": "Don't have an account?",
+    "pleaseWait": "Please wait...",
+    "lightMode": "Light mode",
+    "darkMode": "Dark mode",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "matchingDistricts": "Matching districts",
+    "noDistrict": "No matching suggestion. You can enter your district manually.",
+    "yellowRust": "Yellow Rust",
+    "yellowRustDescription": "Yellow-orange pustules and stripes",
+    "brownRust": "Brown Rust",
+    "brownRustDescription": "Reddish-brown rust pustules",
+    "septoria": "Septoria",
+    "septoriaDescription": "Tan lesions with dark specks",
+    "successSignup": "Account created successfully!",
+    "successLogin": "Welcome back!"
+  },
+  "navigation": {
+    "dashboard": "Dashboard",
+    "newCase": "New Case",
+    "caseHistory": "Case History",
+    "diseaseGuide": "Disease Guide",
+    "profile": "Profile",
+    "settings": "Settings",
+    "logout": "Log out"
+  },
+  "common": {
+    "save": "Save Changes",
+    "cancel": "Cancel",
+    "loading": "Loading...",
+    "search": "Search",
+    "back": "Back",
+    "viewAll": "View All",
+    "submit": "Submit",
+    "edit": "Edit",
+    "delete": "Delete",
+    "success": "Success",
+    "error": "Something went wrong",
+    "home": "Home",
+    "reset": "Reset",
+    "clear": "Clear",
+    "notSpecified": "Not specified",
+    "other": "Other",
+    "remove": "Remove",
+    "saving": "Saving...",
+    "switchToLightMode": "Switch to light mode",
+    "switchToDarkMode": "Switch to dark mode"
+  },
+  "landing": {
+    "nav": {
+      "home": "Home",
+      "features": "Features",
+      "howItWorks": "How it Works",
+      "diseases": "Diseases",
+      "login": "Log in",
+      "getStarted": "Get Started"
+    },
+    "hero": {
+      "badge": "AI-powered wheat leaf disease monitoring",
+      "titleFirst": "AI Wheat Disease",
+      "titleSecond": "Monitoring",
+      "titleLast": "Visit by Visit.",
+      "description": "Monitor wheat leaf health with AI. Detect Yellow Rust, Brown Rust and Septoria from leaf images, track disease progression across field visits, and make informed decisions to protect your crop.",
+      "learnMore": "Learn More",
+      "benefitDetection": "AI-powered detection",
+      "benefitTracking": "Visit-wise tracking",
+      "imageAlt": "Wheat leaf showing Yellow Rust disease",
+      "assessment": "AI disease assessment",
+      "yellowRust": "Yellow Rust",
+      "confidence": "Demo confidence"
+    },
+    "features": {
+      "heading": "Built for real field monitoring",
+      "description": "Disease rarely shows up in one photo or one day. PhasalSetu looks at several leaves and several visits.",
+      "multiImage": {
+        "title": "Multi-image checks",
+        "text": "Upload 1–4 leaf photos per visit for a more reliable assessment than a single picture."
+      },
+      "tracking": {
+        "title": "Longitudinal tracking",
+        "text": "Every visit is saved to a case, building a timeline of your field's health."
+      },
+      "comparison": {
+        "title": "Visit comparison",
+        "text": "See previous and latest leaves side by side, and whether disease is stable or progressing."
+      },
+      "guidance": {
+        "title": "Practical guidance",
+        "text": "General management advice for each disease, with trusted sources."
+      }
+    },
+    "steps": {
+      "heading": "How it works",
+      "description": "A simple step-by-step process to monitor your wheat field and understand its health over time.",
+      "step": "STEP",
+      "create": {
+        "title": "Create a case",
+        "text": "Add your field, variety and sowing date."
+      },
+      "upload": {
+        "title": "Upload leaf photos",
+        "text": "Take 1–4 clear photos of wheat leaves."
+      },
+      "assess": {
+        "title": "Get an assessment",
+        "text": "AI classifies the leaves and shows confidence."
+      },
+      "compare": {
+        "title": "Revisit & compare",
+        "text": "Add visits over weeks and watch the trend."
+      }
+    },
+    "diseases": {
+      "heading": "Wheat diseases monitored by AI",
+      "description": "Identify common wheat leaf conditions and understand the symptoms that may affect your crop."
+    },
+    "cta": {
+      "heading": "Start your first monitoring case",
+      "description": "It takes a minute to set up a field and upload your first leaf photos."
+    },
+    "footer": "© 2026 PhasalSetu · Results are advisory. Always consult local agriculture experts."
+  },
+  "dashboard": {
+    "farmer": "Farmer",
+    "greeting": "Namaste, {{name}} 👋",
+    "subtitle": "Monitor, detect and track wheat leaf diseases with AI.",
+    "monitoringSummary": "Monitoring summary",
+    "monitoringCases": "Monitoring Cases",
+    "totalVisits": "Total Visits",
+    "fieldsAttention": "Fields Needing Attention",
+    "overallHealth": "Overall Field Health",
+    "recentCases": "Recent Cases",
+    "recentCasesSubtitle": "Your recently monitored wheat fields",
+    "noCases": "No monitoring cases yet",
+    "createFirstCase": "Create your first wheat field case.",
+    "createNewCase": "Create New Case",
+    "locationNotSpecified": "Location not specified",
+    "noVisits": "No visits recorded",
+    "latestVisit": "Latest visit",
+    "awaitingAssessment": "Awaiting assessment",
+    "diseaseDistribution": "Disease Distribution",
+    "distributionSubtitle": "Based on completed visit assessments",
+    "loadingAssessments": "Loading visit assessments...",
+    "noAssessments": "No completed assessments yet",
+    "distributionEmpty": "Disease distribution will appear after analysis.",
+    "assessments": "Assessments",
+    "recentActivity": "Recent Activity",
+    "loadingActivity": "Loading recent activity...",
+    "noActivity": "No visit activity recorded yet.",
+    "visitRecorded": "Visit {{number}} recorded for {{caseTitle}}",
+    "awaitingAnalysis": "Awaiting analysis",
+    "quickActions": "Quick Actions",
+    "startMonitoring": "Start monitoring a field",
+    "viewCaseHistory": "View Case History",
+    "reviewRecords": "Review your field records",
+    "loadingCases": "Loading your monitoring cases...",
+    "loadError": "Unable to load dashboard data",
+    "historyWarning": "Some visit histories could not be loaded. Dashboard visit statistics may be incomplete."
+  },
+  "diseases": {
+    "yellow_rust": "Yellow Rust",
+    "brown_rust": "Brown Rust",
+    "septoria": "Septoria",
+    "healthy": "Healthy"
+  },
+  "caseStatus": {
+    "active": "Active",
+    "archived": "Archived"
+  },
+  "settings": {
+    "title": "Settings",
+    "description": "Preferences for this device.",
+    "weeklyReminder": "Weekly visit reminder",
+    "reminderDescription": "Receive a reminder to photograph and monitor your wheat fields.",
+    "aiModel": "AI model",
+    "aiModelDescription": "Currently using simulated demo results. The trained wheat disease model will be connected here.",
+    "resetDemo": "Reset demo data",
+    "resetDescription": "Restore the sample cases and remove your own.",
+    "demoRestored": "Demo data restored",
+    "subtitle": "Manage your account and application preferences.",
+    "applicationPreferences": "Application Preferences",
+    "preferencesDescription": "Customize how PhasalSetu looks and works.",
+    "accountInformation": "Account Information",
+    "profileDetails": "Your profile details",
+    "accountDescription": "Information associated with your account.",
+    "notAvailable": "Not available",
+    "emailAddress": "Email address",
+    "language": "Language",
+    "applicationLanguage": "Application language",
+    "languageDescription": "Choose the language used throughout PhasalSetu.",
+    "appearance": "Appearance",
+    "displayTheme": "Display theme",
+    "themeDescription": "Choose a light or dark appearance.",
+    "lightMode": "Light mode",
+    "darkMode": "Dark mode",
+    "themeSaved": "Theme preference updated.",
+    "weeklyVisitReminder": "Weekly visit reminder",
+    "fieldVisitReminder": "Field visit reminder",
+    "notificationsDisabled": "Reminders are currently disabled.",
+    "about": "About PhasalSetu",
+    "appDescription": "AI-powered wheat disease identification and monitoring.",
+    "aboutDescription": "Monitor wheat leaf health, record field visits and follow disease changes over time.",
+    "tagline": "Smart Wheat Crop Health Monitoring"
+  },
+  "case": {
+    "missingTitle": "Case not found",
+    "missingDescription": "This case may have been deleted.",
+    "backToHistory": "Back to case history",
+    "deletedSuccess": "Case deleted successfully!",
+    "deleteError": "Unable to delete case."
+  },
+  "visit": {
+    "addImageError": "Add at least one leaf image",
+    "date": "Visit date",
+    "notes": "Notes",
+    "notesOptional": "Notes (optional)",
+    "analysing": "Analysing…",
+    "runAssessment": "Run assessment",
+    "backToCase": "Back to {{name}}",
+    "newFieldVisit": "New Field Visit",
+    "intro": "Upload wheat leaf photographs to assess diseases and monitor changes in your field over time.",
+    "uploadLeafImages": "Upload Leaf Images",
+    "photoInstruction": "Photograph leaves in daylight, keeping the entire leaf clearly visible.",
+    "photographyTips": "Photography tips",
+    "photoTipsDescription": "Use natural daylight, avoid blurry photographs, and capture clear images of wheat leaves for better assessment."
+  },
+  "newCase": {
+    "title": "Create New Case",
+    "subtitle": "Add a new case to analyze and monitor the health of your wheat field.",
+    "pageTitle": "New Case",
+    "pageSubtitle": "Add a new case to analyze and monitor the health of your wheat field.",
+    "fieldDetails": "Field Details",
+    "fieldDetailsDescription": "Enter the information about your wheat field.",
+    "fieldDetailsSubtitle": "Enter the information about your wheat field.",
+    "caseTitle": "Case Title",
+    "caseTitlePlaceholder": "Enter a title for this case",
+    "villageDistrict": "Village / District",
+    "location": "Village / District",
+    "locationPlaceholder": "Enter village or district",
+    "wheatVariety": "Wheat Variety",
+    "selectVariety": "Select wheat variety",
+    "other": "Other",
+    "description": "Description",
+    "descriptionPlaceholder": "Add details about your field, symptoms, or observations...",
+    "createCase": "Create Case",
+    "whatIsCase": "What is a Case?",
+    "caseExplanation": "A case represents a wheat field that you want to monitor for disease detection, tracking, and management.",
+    "bullet1": "Record field details such as variety and location",
+    "bullet2": "Analyze leaf images for disease detection",
+    "bullet3": "Track the field over multiple visits",
+    "bullet4": "Maintain a history of observations",
+    "feature1": "Record field details such as variety and location",
+    "feature2": "Analyze leaf images for disease detection",
+    "feature3": "Track the field over multiple visits",
+    "feature4": "Maintain a history of observations",
+    "monitoringMadeSimple": "Field monitoring made simple",
+    "monitoringTitle": "Field monitoring made simple",
+    "monitoringDescription": "Create a case first, then upload wheat leaf images during your field visits for disease analysis."
+  },
+  "cases": {
+    "subtitle": "Manage your wheat fields and monitor their health over time.",
+    "totalCases": "Total Cases",
+    "allRegistered": "All registered field cases",
+    "activeCases": "Active Cases",
+    "currentlyMonitored": "Currently monitored fields",
+    "archivedCases": "Archived Cases",
+    "previouslyMonitored": "Previously monitored fields",
+    "loading": "Loading cases...",
+    "noCases": "No cases yet",
+    "emptyDescription": "Create your first wheat field monitoring case to get started.",
+    "yourFieldCases": "Your Field Cases",
+    "fieldMonitoringCase": "Field monitoring case",
+    "location": "Location:",
+    "created": "Created:",
+    "viewDetails": "View Details",
+    "found": "cases found",
+    "history": {
+      "title": "Case History",
+      "subtitle": "Manage your wheat fields and monitor their health over time.",
+      "newCase": "New Case",
+      "totalCases": "Total Cases",
+      "allRegistered": "All registered field cases",
+      "activeCases": "Active Cases",
+      "currentlyMonitored": "Currently monitored fields",
+      "archivedCases": "Archived Cases",
+      "previouslyMonitored": "Previously monitored fields",
+      "loading": "Loading cases...",
+      "noCases": "No cases yet",
+      "noCasesDescription": "Create your first wheat field monitoring case to get started.",
+      "createNewCase": "Create New Case",
+      "yourFieldCases": "Your Field Cases",
+      "casesFound": "{{count}} cases found",
+      "fieldMonitoringCase": "Field monitoring case",
+      "active": "Active",
+      "archived": "Archived",
+      "location": "Location",
+      "notSpecified": "Not specified",
+      "created": "Created",
+      "viewDetails": "View Details",
+      "delete": "Delete",
+      "deleteSuccess": "Case deleted successfully!",
+      "deleteError": "Unable to delete case."
+    }
+  },
+  "caseDetail": {
+    "loading": "Loading…",
+    "archiveConfirm": "Archive this case? No new visits can be added.",
+    "addVisit": "Add visit",
+    "archive": "Archive",
+    "noVisits": "No visits yet.",
+    "visit": "Visit",
+    "awaitingAnalysis": "Awaiting analysis",
+    "noComparison": "No comparison"
+  },
+  "visitDetail": {
+    "loading": "Loading…",
+    "backToCase": "Back to case",
+    "visit": "Visit",
+    "modelProbability": "Model probability",
+    "notDiseaseSeverity": "not disease severity",
+    "sinceLastVisit": "Since last visit",
+    "analysing": "Analysing…",
+    "analyseVisit": "Analyse visit"
+  },
+  "newVisit": {
+    "loading": "Loading…",
+    "backTo": "Back to",
+    "title": "New Field Visit",
+    "subtitle": "Upload wheat leaf photographs to assess diseases and monitor changes in your field over time.",
+    "uploadTitle": "Upload Leaf Images",
+    "uploadDescription": "Photograph leaves in daylight, keeping the entire leaf clearly visible.",
+    "photographyTips": "Photography tips",
+    "photographyDescription": "Use natural daylight, avoid blurry photographs, and capture clear images of wheat leaves for better assessment."
+  },
+  "visitForm": {
+    "addImageError": "Add at least one leaf image",
+    "visitDate": "Visit date",
+    "notes": "Notes",
+    "notesPlaceholder": "Notes (optional)",
+    "analysing": "Analysing…",
+    "runAssessment": "Run assessment"
+  },
+  "imageUploader": {
+    "invalidType": "{{name}}: only JPG, PNG or WEBP images are allowed",
+    "maxImages": "You can upload up to {{count}} images per visit",
+    "dragDrop": "Drag & drop leaf photos here, or click to choose",
+    "imageRequirements": "1–4 images · JPG, PNG or WEBP · {{count}}/{{max}} added",
+    "leafImages": "Leaf images",
+    "leafAlt": "Leaf {{number}}",
+    "removeImage": "Remove image {{number}}"
+  },
+  "profile": {
+    "title": "Profile",
+    "subtitle": "Manage your farmer information and profile photo.",
+    "farmerInformation": "Farmer Information",
+    "editSubtitle": "Update your personal and field information.",
+    "savedSubtitle": "Your profile information is up to date.",
+    "edit": "Edit Profile",
+    "fullName": "Full Name",
+    "mobileNumber": "Mobile Number",
+    "district": "District",
+    "notAdded": "Not added",
+    "photo": "Profile Photo",
+    "photoPreview": "Profile photo preview",
+    "choosePhotoDescription": "Choose a clear photo for your profile.",
+    "changePhoto": "Change photo",
+    "uploadPhoto": "Upload photo",
+    "photoHint": "JPG, PNG or WEBP. Maximum file size: 5 MB.",
+    "namePlaceholder": "Enter your full name",
+    "mobilePlaceholder": "Enter your 10-digit mobile number",
+    "districtPlaceholder": "Enter your district",
+    "districtHint": "Start typing to see district suggestions.",
+    "save": "Save Changes",
+    "saveSuccess": "Profile updated successfully.",
+    "saveError": "Unable to update your profile. Please try again.",
+    "nameRequired": "Please enter your name.",
+    "mobileInvalid": "Enter a valid 10-digit mobile number.",
+    "districtRequired": "Please enter your district.",
+    "photoTypeError": "Please choose a JPG, PNG or WEBP image.",
+    "photoSizeError": "Image size must be 5 MB or less.",
+    "choosePhoto": "Choose a photo"
+  },
+  "comparison": {
+    "minimumVisits": "At least two visits are required to compare a case.",
+    "addVisit": "Add another visit to compare changes over time.",
+    "title": "Visit Comparison",
+    "description": "Compare visits for case {{id}}.",
+    "previous": "Previous",
+    "latest": "Latest",
+    "status": "Change status",
+    "sameCategory": "Disease category is unchanged. Change: {{direction}} by {{points}} points.",
+    "rose": "increased",
+    "fell": "decreased",
+    "diseaseChanged": "Disease category changed from {{previous}} to {{latest}}.",
+    "previousVisit": "Previous visit",
+    "latestVisit": "Latest visit",
+    "leafImage": "Leaf image {{number}}"
+  },
+  "guide": {
+    "title": "Wheat Disease Guide",
+    "subtitle": "Learn to recognize common wheat leaf conditions and understand practical field-management steps.",
+    "knowledgeCentre": "Knowledge Centre",
+    "knowledgeDescription": "A field reference to help you observe wheat leaf symptoms and take informed next steps.",
+    "wheatReference": "Wheat disease reference",
+    "disclaimer": "This guide provides general information, not a diagnosis or a substitute for advice from local agricultural experts.",
+    "wheatLeafConditions": "Wheat leaf conditions",
+    "conditionsDescription": "Explore the symptoms, favourable conditions and recommended management practices for each condition.",
+    "referenceEntries": "{{count}} reference entries",
+    "diseaseImageAlt": "{{disease}} disease reference image",
+    "referenceNumber": "Reference {{number}}",
+    "fieldReference": "Field reference",
+    "symptoms": "Visible symptoms",
+    "favourableConditions": "Favourable conditions",
+    "managementPractices": "Management practices",
+    "sources": "Sources",
+    "needHelp": "Need help with a field observation?",
+    "helpDescription": "Contact your local Krishi Vigyan Kendra or agriculture officer for region-specific guidance."
+  },
+  "diseaseGuide": {
+    "healthy": {
+      "name": "Healthy",
+      "short": "No visible signs of disease on the leaf.",
+      "pathogen": "—",
+      "symptoms": [
+        "Uniform green colour",
+        "No pustules, stripes or lesions",
+        "Normal leaf texture"
+      ],
+      "conditions": "Keep monitoring regularly, especially during cool and humid weeks.",
+      "guidance": [
+        "Continue regular field scouting every 7–10 days.",
+        "Maintain balanced fertilisation and avoid excess nitrogen.",
+        "Keep field borders free of volunteer wheat and grassy weeds."
+      ]
+    },
+    "yellow_rust": {
+      "name": "Yellow Rust",
+      "short": "Yellow-orange pustules arranged in stripes along the leaf veins.",
+      "pathogen": "Puccinia striiformis f. sp. tritici",
+      "symptoms": [
+        "Bright yellow powdery pustules in stripes",
+        "Yellow powder rubs off on fingers",
+        "Leaves may dry out early in severe cases"
+      ],
+      "conditions": "Favoured by cool temperatures (10–15 °C), dew and high humidity.",
+      "guidance": [
+        "Scout fields closely during cool, humid weather, starting with field edges.",
+        "Grow rust-resistant varieties recommended for your region.",
+        "Contact your local Krishi Vigyan Kendra or agriculture officer for approved control options.",
+        "Avoid excessive nitrogen, which encourages susceptible growth."
+      ]
+    },
+    "brown_rust": {
+      "name": "Brown Rust",
+      "short": "Round, scattered orange-brown pustules on the leaf surface.",
+      "pathogen": "Puccinia triticina",
+      "symptoms": [
+        "Small round reddish-brown pustules",
+        "Pustules scattered randomly, not in stripes",
+        "Mostly on the upper leaf surface"
+      ],
+      "conditions": "Favoured by moderate temperatures (15–25 °C) and leaf wetness.",
+      "guidance": [
+        "Use resistant varieties and timely sowing as recommended locally.",
+        "Remove volunteer wheat plants that carry the disease between seasons.",
+        "Monitor the flag leaf closely; it matters most for yield.",
+        "Consult local agriculture experts before applying any treatment."
+      ]
+    },
+    "septoria": {
+      "name": "Septoria",
+      "short": "Tan to brown blotches with tiny black dots (pycnidia).",
+      "pathogen": "Zymoseptoria tritici",
+      "symptoms": [
+        "Irregular tan or brown lesions",
+        "Small black specks inside lesions",
+        "Usually begins on lower leaves and moves up"
+      ],
+      "conditions": "Spreads by rain splash during prolonged wet, mild weather.",
+      "guidance": [
+        "Rotate crops and manage infected crop residue.",
+        "Avoid very early sowing in areas with frequent Septoria.",
+        "Watch upper leaves after rainy spells.",
+        "Seek advice from local extension services on approved management."
+      ]
+    }
+  }
+}

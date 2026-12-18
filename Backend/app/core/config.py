@@ -39,6 +39,11 @@ class Settings(BaseSettings):
     model_preprocess: str = "mobilenet_v2"
     aggregation_method: str = "mean_probability"
     temporal_model_path: str = ""
+    fallback_confidence_threshold: float = 0.75
+    kindwise_fallback_enabled: bool = True
+    kindwise_api_key: str = ""
+    kindwise_api_url: str = "https://crop.kindwise.com/api/v1/identification"
+    kindwise_timeout_seconds: float = 20.0
     advisory_path: str = "data/advisories.json"
 
     @field_validator("bcrypt_rounds")

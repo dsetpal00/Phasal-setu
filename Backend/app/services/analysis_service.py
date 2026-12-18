@@ -18,6 +18,7 @@ from app.db.models import (
 from app.ml.preprocess import preprocess_file
 from app.services.access import get_owned_visit, require_active_case
 from app.services.aggregation import get_aggregator
+from app.services.fallback_service import refine_outcomes
 from app.services.paths import storage_file
 from app.services.temporal import AssessmentSnapshot, build_temporal_analyzer
 
@@ -98,6 +99,13 @@ def analyze_visit(db: Session, user: User, visit_id: str, inference) -> dict:
             ) from exc
         if len(outcomes) != len(prepared):
             raise AppError("Inference did not return one result per image.", status_code=502, code="inference_failed")
+        # Low-confidence images get a second opinion from Kindwise (backend only, never shown to the client).
+        outcomes = refine_outcomes(
+            get_settings(),
+            outcomes,
+            [storage_file(image.relative_path) for image, _array in prepared],
+            status.class_labels,
+        )
         for (image, _array), outcome in zip(prepared, outcomes, strict=True):
             outcomes_by_image[image.id] = outcome
 

@@ -1,6 +1,7 @@
+
 """Case, history, and case-scoped read routes."""
 
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, Query, Response
 from sqlalchemy import select
 
 from app.api.deps import CurrentUser, DbSession
@@ -76,6 +77,13 @@ def update_case(case_id: str, payload: CaseUpdate, user: CurrentUser, db: DbSess
 def archive_case(case_id: str, user: CurrentUser, db: DbSession) -> CaseResponse:
     """Archive a case. History remains readable and new visits are rejected."""
     return case_schema(case_service.archive_case(db, user, case_id))
+
+
+@router.delete("/cases/{case_id}", status_code=204)
+def delete_case(case_id: str, user: CurrentUser, db: DbSession) -> Response:
+    """Permanently delete an owned case."""
+    case_service.delete_case(db, user, case_id)
+    return Response(status_code=204)
 
 
 @router.get("/cases/{case_id}/history", response_model=HistoryResponse)
