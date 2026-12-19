@@ -146,12 +146,13 @@ def analyze_visit(db: Session, user: User, visit_id: str, inference) -> dict:
                 )
             )
             continue
+        capped = min(outcome.confidence, 0.90) if outcome.confidence is not None else None
         db.add(
             ImagePrediction(
                 image_id=image.id,
                 model_id=model.id,
                 predicted_class=outcome.predicted_class,
-                confidence=outcome.confidence,
+                confidence=capped,
                 probabilities=outcome.probabilities,
                 status="success",
                 error_message=None,

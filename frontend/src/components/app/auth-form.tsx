@@ -2,7 +2,7 @@ import { useState, type FormEvent, type ComponentProps } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
-import { Sun, Moon, Eye, EyeOff, Wheat, Leaf, ChevronDown, MapPin, Search } from "lucide-react";
+import { Sun, Moon, Eye, EyeOff, Wheat, Leaf, MapPin } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -25,291 +25,7 @@ interface Auth {
   };
 }
 
-const districtSuggestions = [
-  "Agar Malwa",
-  "Agra",
-  "Ahmedabad",
-  "Ahmednagar",
-  "Ajmer",
-  "Aligarh",
-  "Alirajpur",
-  "Allahabad",
-  "Amravati",
-  "Amritsar",
-  "Anand",
-  "Anantapur",
-  "Anuppur",
-  "Araria",
-  "Aurangabad",
-  "Azamgarh",
-  "Bageshwar",
-  "Bahraich",
-  "Balaghat",
-  "Baleshwar",
-  "Ballia",
-  "Banda",
-  "Bangalore Urban",
-  "Bankura",
-  "Barabanki",
-  "Baran",
-  "Bareilly",
-  "Barwani",
-  "Bastar",
-  "Bathinda",
-  "Begusarai",
-  "Belgaum",
-  "Betul",
-  "Bhagalpur",
-  "Bharatpur",
-  "Bharuch",
-  "Bhavnagar",
-  "Bhilwara",
-  "Bhiwani",
-  "Bhopal",
-  "Bidar",
-  "Bijapur",
-  "Bikaner",
-  "Bilaspur",
-  "Bokaro",
-  "Bulandshahr",
-  "Buldhana",
-  "Bundi",
-  "Burhanpur",
-  "Chandauli",
-  "Chandigarh",
-  "Chhindwara",
-  "Chitradurga",
-  "Chittorgarh",
-  "Churu",
-  "Coimbatore",
-  "Cuddalore",
-  "Cuttack",
-  "Dahod",
-  "Daman",
-  "Darbhanga",
-  "Dausa",
-  "Davanagere",
-  "Dehradun",
-  "Delhi",
-  "Deoria",
-  "Dewas",
-  "Dhamtari",
-  "Dhar",
-  "Dharwad",
-  "Dindigul",
-  "Dindori",
-  "Durg",
-  "East Delhi",
-  "East Singhbhum",
-  "Etah",
-  "Etawah",
-  "Faridabad",
-  "Farrukhabad",
-  "Fatehpur",
-  "Firozabad",
-  "Gandhinagar",
-  "Gaya",
-  "Ghaziabad",
-  "Ghazipur",
-  "Giridih",
-  "Gonda",
-  "Gondia",
-  "Gorakhpur",
-  "Guna",
-  "Guntur",
-  "Gurdaspur",
-  "Gurugram",
-  "Gwalior",
-  "Harda",
-  "Haridwar",
-  "Hassan",
-  "Hathras",
-  "Hazaribagh",
-  "Hoshangabad",
-  "Howrah",
-  "Hyderabad",
-  "Indore",
-  "Jabalpur",
-  "Jagatsinghpur",
-  "Jaipur",
-  "Jaisalmer",
-  "Jalandhar",
-  "Jalgaon",
-  "Jalna",
-  "Jammu",
-  "Jamnagar",
-  "Jamtara",
-  "Janjgir-Champa",
-  "Jashpur",
-  "Jaunpur",
-  "Jehanabad",
-  "Jhansi",
-  "Jharsuguda",
-  "Jhunjhunu",
-  "Jind",
-  "Jodhpur",
-  "Junagadh",
-  "Kachchh",
-  "Kaimur",
-  "Kaithal",
-  "Kalahandi",
-  "Kamrup",
-  "Kannauj",
-  "Kannur",
-  "Kanpur Dehat",
-  "Kanpur Nagar",
-  "Kapurthala",
-  "Karauli",
-  "Karnal",
-  "Katni",
-  "Kendrapara",
-  "Khargone",
-  "Khandwa",
-  "Khordha",
-  "Kochi",
-  "Kolhapur",
-  "Kolkata",
-  "Koppal",
-  "Korba",
-  "Koriya",
-  "Kota",
-  "Kottayam",
-  "Kozhikode",
-  "Krishna",
-  "Kullu",
-  "Kurnool",
-  "Kurukshetra",
-  "Lakhimpur Kheri",
-  "Lalitpur",
-  "Latur",
-  "Lucknow",
-  "Ludhiana",
-  "Madurai",
-  "Mahasamund",
-  "Mahbubnagar",
-  "Mainpuri",
-  "Malappuram",
-  "Mandla",
-  "Mandsaur",
-  "Mandya",
-  "Mathura",
-  "Mau",
-  "Meerut",
-  "Mirzapur",
-  "Moradabad",
-  "Morena",
-  "Mumbai",
-  "Munger",
-  "Muzaffarnagar",
-  "Muzaffarpur",
-  "Mysuru",
-  "Nagapattinam",
-  "Nagaur",
-  "Nagpur",
-  "Nainital",
-  "Nanded",
-  "Nandurbar",
-  "Narmadapuram",
-  "Nashik",
-  "Nawada",
-  "Neemuch",
-  "Nellore",
-  "New Delhi",
-  "Nilgiris",
-  "Nizamabad",
-  "Noida",
-  "North Delhi",
-  "Osmanabad",
-  "Palakkad",
-  "Palwal",
-  "Panchkula",
-  "Panipat",
-  "Panna",
-  "Parbhani",
-  "Paschim Medinipur",
-  "Patiala",
-  "Patna",
-  "Pauri Garhwal",
-  "Pilibhit",
-  "Pithoragarh",
-  "Pratapgarh",
-  "Pune",
-  "Purba Medinipur",
-  "Puri",
-  "Raebareli",
-  "Raichur",
-  "Raigarh",
-  "Raipur",
-  "Rajgarh",
-  "Rajkot",
-  "Rajnandgaon",
-  "Rajsamand",
-  "Ramanagara",
-  "Ramanathapuram",
-  "Rampur",
-  "Ranchi",
-  "Ratlam",
-  "Ratnagiri",
-  "Rewa",
-  "Rohtak",
-  "Rourkela",
-  "Rudraprayag",
-  "Sagar",
-  "Saharanpur",
-  "Saharsa",
-  "Salem",
-  "Samastipur",
-  "Sambalpur",
-  "Sangli",
-  "Sangrur",
-  "Satara",
-  "Satna",
-  "Sehore",
-  "Seoni",
-  "Shahdol",
-  "Shajapur",
-  "Sheopur",
-  "Shimla",
-  "Shivpuri",
-  "Sikar",
-  "Siliguri",
-  "Singrauli",
-  "Sitamarhi",
-  "Sitapur",
-  "Siwan",
-  "Solan",
-  "Solapur",
-  "Sonipat",
-  "Srinagar",
-  "Surat",
-  "Surendranagar",
-  "Thane",
-  "Thanjavur",
-  "Thiruvananthapuram",
-  "Thrissur",
-  "Tikamgarh",
-  "Tiruchirappalli",
-  "Tirunelveli",
-  "Tiruppur",
-  "Udaipur",
-  "Udhampur",
-  "Ujjain",
-  "Una",
-  "Unnao",
-  "Vadodara",
-  "Valsad",
-  "Varanasi",
-  "Vellore",
-  "Vidisha",
-  "Visakhapatnam",
-  "Warangal",
-  "Wardha",
-  "Washim",
-  "Wayanad",
-  "West Delhi",
-  "Yamunanagar",
-  "Yavatmal",
-];
+
 
 const NAME_REGEX = /^(?=.{2,120}$)\p{L}+(?:[ .'-]\p{L}+)*$/u;
 
@@ -323,17 +39,6 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
   const darkMode = theme === "dark";
   const [showPassword, setShowPassword] = useState(false);
   const [phoneNumber, setPhoneNumber] = useState<ComponentProps<typeof PhoneInput>["value"]>();
-
-  const [district, setDistrict] = useState("");
-  const [districtOpen, setDistrictOpen] = useState(false);
-
-  const districtQuery = district.trim();
-  const filteredDistricts = districtSuggestions
-    .filter((item) => item.toLowerCase().includes(districtQuery.toLowerCase()))
-    .slice(0, 8);
-  const hasExactDistrict = districtSuggestions.some(
-    (item) => item.toLowerCase() === districtQuery.toLowerCase(),
-  );
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -360,7 +65,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
         ? {
             full_name: fullName,
             mobile_number: phoneNumber!,
-            district: district.trim(),
+            district: (f["district"] ?? "").trim(),
             password: f["password"] ?? "",
           }
         : {
@@ -523,6 +228,12 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
               minLength={2}
               required
               className={inputClass}
+              onKeyDown={(e) => {
+                if (/[0-9]/.test(e.key)) e.preventDefault();
+              }}
+              onChange={(e) => {
+                e.target.value = e.target.value.replace(/[0-9]/g, "");
+              }}
             />
           </div>
 
@@ -540,16 +251,22 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
                   className="phone-input w-full"
                   numberInputProps={{
                     className: inputClass,
+                    onKeyDown: (e: React.KeyboardEvent<HTMLInputElement>) => {
+                      const national = (phoneNumber ?? "").replace(/\D/g, "").slice(2);
+                      if (/^[0-9]$/.test(e.key) && national.length >= 10) {
+                        e.preventDefault();
+                        return;
+                      }
+                      if (!/[0-9]|Backspace|Delete|ArrowLeft|ArrowRight|Tab/.test(e.key)) {
+                        e.preventDefault();
+                      }
+                    },
                   }}
                 />
               </div>
 
-              {/* Custom searchable district dropdown */}
-              <div className="relative">
-                <label htmlFor="signup-district" className="mb-1.5 block text-sm font-medium">
-                  {t("auth.district")}
-                </label>
-
+              <div>
+                <label className="mb-1.5 block text-sm font-medium">{t("auth.district")}</label>
                 <div className="relative">
                   <MapPin
                     size={17}
@@ -557,96 +274,16 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
                       darkMode ? "text-white/60" : "text-[#64806a]"
                     }`}
                   />
-
                   <Input
-                    id="signup-district"
-                    name="signup-district-custom"
+                    name="district"
                     type="text"
-                    value={district}
-                    onChange={(e) => {
-                      const value = e.target.value;
-                      if (/^\+?[\d\s().-]{8,}$/.test(value.trim())) {
-                        setDistrict("");
-                        setDistrictOpen(true);
-                        return;
-                      }
-                      setDistrict(value);
-                      setDistrictOpen(true);
-                    }}
-                    onFocus={() => setDistrictOpen(true)}
-                    onBlur={() => setDistrictOpen(false)}
                     placeholder={t("auth.districtPlaceholder")}
                     maxLength={100}
                     minLength={2}
                     required
-                    autoComplete="off"
-                    data-lpignore="true"
-                    data-1p-ignore="true"
-                    className={`${inputClass} pl-10 pr-10`}
-                  />
-
-                  <ChevronDown
-                    size={17}
-                    className={`pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 transition-transform ${
-                      districtOpen ? "rotate-180" : ""
-                    } ${darkMode ? "text-white/60" : "text-gray-500"}`}
+                    className={`${inputClass} pl-10`}
                   />
                 </div>
-
-                {districtOpen && (filteredDistricts.length > 0 || districtQuery.length > 0) && (
-                  <div
-                    className={`absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-xl border shadow-xl ${
-                      darkMode ? "border-white/15 bg-[#183b29]" : "border-[#dce8dc] bg-white"
-                    }`}
-                  >
-                    <div
-                      className={`flex items-center gap-2 border-b px-3 py-2 text-xs ${
-                        darkMode ? "border-white/10 text-white/60" : "border-gray-100 text-gray-500"
-                      }`}
-                    >
-                      <Search size={14} />
-                      {t("auth.matchingDistricts")}
-                    </div>
-
-                    <div className="max-h-48 overflow-y-auto p-1.5">
-                      {filteredDistricts.map((item) => (
-                        <button
-                          key={item}
-                          type="button"
-                          onMouseDown={(e) => e.preventDefault()}
-                          onClick={() => {
-                            setDistrict(item);
-                            setDistrictOpen(false);
-                          }}
-                          className={`w-full rounded-lg px-3 py-2.5 text-left text-sm transition ${
-                            darkMode
-                              ? "text-white hover:bg-white/10"
-                              : "text-[#263b2d] hover:bg-[#edf5e9] hover:text-[#075b32]"
-                          }`}
-                        >
-                          {item}
-                        </button>
-                      ))}
-                      {districtQuery.length > 0 && !hasExactDistrict && (
-                        <button
-                          type="button"
-                          onMouseDown={(e) => e.preventDefault()}
-                          onClick={() => {
-                            setDistrict(districtQuery);
-                            setDistrictOpen(false);
-                          }}
-                          className={`w-full rounded-lg px-3 py-2.5 text-left text-sm transition ${
-                            darkMode
-                              ? "text-white hover:bg-white/10"
-                              : "text-[#263b2d] hover:bg-[#edf5e9] hover:text-[#075b32]"
-                          }`}
-                        >
-                          {t("auth.useTypedDistrict", { district: districtQuery })}
-                        </button>
-                      )}
-                    </div>
-                  </div>
-                )}
               </div>
             </>
           )}

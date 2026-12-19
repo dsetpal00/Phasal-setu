@@ -79,7 +79,7 @@ class MeanProbabilityAggregator:
         else:
             notes = f"Aggregated {len(vectors)} image predictions by mean class probability."
             evidence = "sufficient"
-            probability = round(means[assessed], 6)
+            probability = round(min(means[assessed], 0.90), 6)
         return AggregationResult(
             method=self.method,
             assessed_class=assessed,
@@ -124,7 +124,7 @@ class MajorityVoteAggregator:
         else:
             assessed = ranking[0][0]
             evidence = "sufficient"
-            probability = round(shares[assessed], 6)
+            probability = round(min(shares[assessed], 0.90), 6)
             notes = f"Aggregated {len(vectors)} image predictions by majority vote."
         return AggregationResult(
             method=self.method,
